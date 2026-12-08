@@ -180,12 +180,13 @@ class WebAppConfigTest(unittest.TestCase):
         self.assertIn("const baseline = titleCeoKeyFromChoice(defaultTitleSource)", recipe_js)
         self.assertNotIn("const titleChanged = titleChoiceChanged(titleSource, defaultTitleSource);", recipe_js)
         self.assertNotIn("(titleChanged ? titleInitialCeoForModeFromChoice(titleSource, mode) : null)", recipe_js)
-        self.assertIn("if (currentTitleCeoKey && currentTitleCeoKey === titleCeoKey) return {};", recipe_js)
+        self.assertIn("if (!explicitForClone && currentTitleCeoKey && currentTitleCeoKey === titleCeoKey) return {};", recipe_js)
         self.assertNotIn("initial_ceos: titleInitial", recipe_js)
         self.assertIn("titleCeoKey,", recipe_js)
         self.assertIn("removableTitleCeoKeys:", recipe_js)
-        self.assertIn("...titleCeoRecipeFields(titleSource, targetCharacter)", recipe_js)
-        self.assertIn("...titleCeoRecipeFields(titleSource, base)", recipe_js)
+        custom_title = "payload.customTraits?.find(t => t.kind === 'title') ? {titleCeoKey:payload.customTraits.find(t => t.kind === 'title').key} : titleSource"
+        self.assertIn(f"...titleCeoRecipeFields({custom_title}, modelSource || targetCharacter)", recipe_js)
+        self.assertIn(f"...titleCeoRecipeFields({custom_title}, base, true)", recipe_js)
 
     def test_trait_set_cleanup_removes_title_initial_residue(self) -> None:
         helper_js = read_web_script("app-form-helpers.js")
@@ -291,7 +292,7 @@ class WebAppConfigTest(unittest.TestCase):
         normalize_js = read_web_script("app-normalize.js")
         server_js = read_web_script("app-server.js")
 
-        self.assertIn("OPEN_PAYLOAD_CACHE_SCHEMA_VERSION = 27", web_py)
+        self.assertIn("OPEN_PAYLOAD_CACHE_SCHEMA_VERSION = 29", web_py)
         self.assertIn('json.dumps(payload, ensure_ascii=False, separators=(",", ":"))', web_py)
         self.assertIn('"assetCacheToken": asset_cache_token', web_py)
         self.assertIn('cached["assetCacheToken"] = asset_cache_token', web_py)
@@ -307,7 +308,7 @@ class WebAppConfigTest(unittest.TestCase):
         self.assertIn("def _file_cache_key(paths: list[Path])", web_py)
         self.assertIn("catalog_paths = _title_effect_catalog_paths()", web_py)
         self.assertIn("skill_catalog_paths = _skill_effect_catalog_paths()", web_py)
-        self.assertIn('"version": 34', web_py)
+        self.assertIn('"version": 35', web_py)
         self.assertIn("return _load_title_effect_catalog_for_cache_key(_file_cache_key(_title_effect_catalog_paths()))", web_py)
         self.assertIn("@lru_cache(maxsize=8)\ndef _load_title_effect_catalog_for_cache_key", web_py)
         self.assertIn("return _load_skill_effect_catalog_for_cache_key(_file_cache_key(catalog_paths))", web_py)
@@ -712,8 +713,8 @@ class WebAppConfigTest(unittest.TestCase):
         self.assertIn("function artImageKeysFromTargetAssets(imageAssets, fallbackPortraitToken = '', fallbackCardToken = '')", workflow_js)
         self.assertIn("const cardStem = imageFileStemFromPath(cardPath) || fallbackCardToken;", workflow_js)
         self.assertNotIn("const cardStem = imageFileStemFromPath(cardPath) || fallbackCardToken || portraitFolder;", workflow_js)
-        self.assertIn("artImageKeysFromTargetAssets(patchImageAssets, targetImageToken)", recipe_js)
-        self.assertNotIn("artImageKeysFromTargetAssets(patchImageAssets, targetImageToken, targetCardToken)", recipe_js)
+        self.assertIn("artImageKeysFromTargetAssets(patchImageAssets, targetImageToken, targetCardToken)", recipe_js)
+        self.assertIn("const targetCardToken = imageSet", recipe_js)
         self.assertIn("function imageCompositeArtOverridesFromAppearance(appearance, targetAssets = [])", appearance_js)
         self.assertIn("hasCompositeAsset ? 'EMPTY' : ''", appearance_js)
         self.assertIn("...imageCompositeArtOverridesFromAppearance(imageSet, patchImageAssets)", recipe_js)
@@ -743,7 +744,7 @@ class WebAppConfigTest(unittest.TestCase):
     def test_existing_character_patch_preserves_current_art_set_by_default(self) -> None:
         recipe_js = read_web_script("app-recipe.js")
 
-        self.assertIn("const patchArtSetId = '';", recipe_js)
+        self.assertIn("const patchArtSetId = modelSource ? `hby_model_${workSlug}_${itemNumber}` : '';", recipe_js)
         self.assertIn("art_set_override: patchArtSetId || undefined", recipe_js)
 
     def test_initial_view_opens_work_queue(self) -> None:
