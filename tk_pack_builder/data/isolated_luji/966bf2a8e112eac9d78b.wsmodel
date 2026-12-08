@@ -1,0 +1,21 @@
+<model version="1">
+  <geometry>variantmeshes/hby_isolated_luji_v1/76d3283f05e999216ce9.rigid_model_v2</geometry>
+  <materials>
+    <material part_index="0" lod_index="0">variantmeshes/hby_isolated_luji_v1/60781cc7e9786f1d2d53.material</material>
+    <material part_index="0" lod_index="1">variantmeshes/hby_isolated_luji_v1/60781cc7e9786f1d2d53.material</material>
+    <material part_index="0" lod_index="2">variantmeshes/hby_isolated_luji_v1/05e8503da2b36e76f491.material</material>
+    <material part_index="0" lod_index="3">variantmeshes/hby_isolated_luji_v1/05e8503da2b36e76f491.material</material>
+    <material part_index="1" lod_index="0">variantmeshes/hby_isolated_luji_v1/1ff8ff40ab725c229c48.material</material>
+    <material part_index="1" lod_index="1">variantmeshes/hby_isolated_luji_v1/1ff8ff40ab725c229c48.material</material>
+    <material part_index="1" lod_index="2">variantmeshes/hby_isolated_luji_v1/0b4565ea55a594b5f579.material</material>
+    <material part_index="1" lod_index="3">variantmeshes/hby_isolated_luji_v1/0b4565ea55a594b5f579.material</material>
+    <material part_index="2" lod_index="0">variantmeshes/hby_isolated_luji_v1/e112712e7e37d843663e.material</material>
+    <material part_index="2" lod_index="1">variantmeshes/hby_isolated_luji_v1/e112712e7e37d843663e.material</material>
+    <material part_index="2" lod_index="2">variantmeshes/hby_isolated_luji_v1/e112712e7e37d843663e.material</material>
+    <material part_index="2" lod_index="3">variantmeshes/hby_isolated_luji_v1/e112712e7e37d843663e.material</material>
+    <material part_index="3" lod_index="0">variantmeshes/hby_isolated_luji_v1/d93f7cef6d916ea5896f.material</material>
+    <material part_index="3" lod_index="1">variantmeshes/hby_isolated_luji_v1/d93f7cef6d916ea5896f.material</material>
+    <material part_index="3" lod_index="2">variantmeshes/hby_isolated_luji_v1/d93f7cef6d916ea5896f.material</material>
+    <material part_index="3" lod_index="3">variantmeshes/hby_isolated_luji_v1/d93f7cef6d916ea5896f.material</material>
+  </materials>
+</model>

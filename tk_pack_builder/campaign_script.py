@@ -42,10 +42,14 @@ def build_campaign_start_script(
         )
     lines.extend(["}", "", "local hby_ceo_items = {"])
     for entry in ceo_entries:
+        # Revisit custom titles previously marked complete on ownership alone.
+        title_save_key = str(entry["saveKey"])
+        if str(entry.get("titleCeoKey") or "").startswith("hby_custom_ceo_career_"):
+            title_save_key += "_equipped_v2"
         lines.append(
             "    { "
             f'template = "{escape(str(entry["template"]))}", '
-            f'save_key = "{escape(str(entry["saveKey"]))}", '
+            f'save_key = "{escape(title_save_key)}", '
             f'title_ceo = "{escape(str(entry.get("titleCeoKey") or ""))}", '
             f'remove_ceos = {string_list(list(entry.get("removeCeos") or []))}, '
             f'add_ceos = {string_list(list(entry.get("addCeos") or []))} '
@@ -210,6 +214,30 @@ def build_campaign_start_script(
         "    return nil",
         "end",
         "",
+        "local function hby_equip_custom_title(character, manager, title_ceo)",
+        '    if string.sub(title_ceo, 1, 22) ~= "hby_custom_ceo_career_" then return true end',
+        "    local ok, equipped = pcall(function()",
+        "        local query = character:ceo_management()",
+        "        if query:has_ceo_equipped(title_ceo) then return true end",
+        '        local category = "3k_main_ceo_category_career"',
+        "        local ceos = query:all_ceos_for_category(category)",
+        "        local slots = query:all_ceo_equipment_slots_for_category(category)",
+        "        if slots:num_items() ~= 1 then return false end",
+        "        for i = 0, ceos:num_items() - 1 do",
+        "            local ceo = ceos:item_at(i)",
+        "            if ceo:ceo_data_key() == title_ceo then",
+        "                manager:equip_ceo_in_slot(slots:item_at(0), ceo)",
+        "                return query:has_ceo_equipped(title_ceo)",
+        "            end",
+        "        end",
+        "        return false",
+        "    end)",
+        "    if not ok or not equipped then",
+        '        output("MTU Pack Editor: custom title equip failed: " .. title_ceo)',
+        "    end",
+        "    return ok and equipped == true",
+        "end",
+        "",
         "local function hby_set_character_title(character, manager, title_ceo)",
         '    if title_ceo == "" then',
         "        return true",
@@ -217,7 +245,7 @@ def build_campaign_start_script(
         '    local category_key = "3k_main_ceo_category_career"',
         "    local current_title = hby_character_ceo_for_category(character, category_key)",
         "    if current_title == title_ceo then",
-        "        return true",
+        "        return hby_equip_custom_title(character, manager, title_ceo)",
         "    end",
         '    if current_title and current_title ~= "" then',
         "        hby_remove_ceo(manager, current_title)",
@@ -225,7 +253,12 @@ def build_campaign_start_script(
         "    if not hby_add_ceo(manager, title_ceo) then",
         "        return false",
         "    end",
-        "    return hby_character_ceo_for_category(character, category_key) == title_ceo",
+        "    local applied = hby_character_ceo_for_category(character, category_key) == title_ceo",
+        '    if not applied and string.sub(title_ceo, 1, 22) == "hby_custom_ceo_career_" then',
+        '        if current_title and current_title ~= "" then hby_add_ceo(manager, current_title) end',
+        '        output("MTU Pack Editor: custom title ownership check failed: " .. title_ceo)',
+        "    end",
+        "    return applied and hby_equip_custom_title(character, manager, title_ceo)",
         "end",
         "",
         "local function hby_add_ancillary_to_faction(faction_key, ancillary_key)",

@@ -16,7 +16,7 @@ function renderRoster({ syncSelection = true, renderSelection = true } = {}) {
   factionSelect.innerHTML = '<option value="all">모든 진영</option>'
     + [...factionOptions].sort((a, b) => a[1].localeCompare(b[1], 'ko')).map(([key, label]) =>
       `<option value="${escapeHtml(key)}">${escapeHtml(label)}</option>`).join('')
-    + '<option value="unknown">시작 진영 미확인</option>';
+    + '<option value="unknown">진영 미확인</option>';
   factionSelect.value = state.rosterFaction;
   const filtered = visibleCharacters.filter((character) => {
     const matchesQuery = !query || discoveryMatches(`${character.rosterSearchText} ${(character.rosterFactions || []).map(f => f.label).join(' ')} ${character.key} ${elementMeta(character.element).name} ${elementMeta(character.element).label}`, $('searchInput').value);

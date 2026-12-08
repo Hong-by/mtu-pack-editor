@@ -130,6 +130,14 @@ function materialBuildOptions(saveMode = $('saveModeSelect').value) {
   };
 }
 
+function normalizeOutputPackPath() {
+  const input = $('outputPackPath');
+  if (/^(?:\.\/)?output\/my_hero_patch\.pack$/i.test(input.value.trim().replace(/\\/g, '/'))) {
+    input.value = 'output\\내_장수_수정팩.pack';
+  }
+  return input.value;
+}
+
 function serverPayload() {
   if (state.queue.some(queueProfileBlocked)) throw new Error('다른 모드 구성의 보류 작업이 있습니다. 원래 구성을 적용하거나 현재 자료로 작업을 다시 추가하세요.');
   syncQueuedDedicatedArmourFromEditor();
@@ -140,7 +148,7 @@ function serverPayload() {
     adapter: 'rpfm',
     sourceProfile: state.sourceProfile || 'vanilla-mtu-v1',
     inputPath: $('inputPackPath').value,
-    outputPath: inPlace ? '' : $('outputPackPath').value,
+    outputPath: inPlace ? '' : normalizeOutputPackPath(),
     referencePackPaths: referencePackPaths(),
     inPlace,
     delta: saveMode === 'patch_pack',
@@ -257,6 +265,7 @@ async function buildServerPack() {
     renderValidation();
     return;
   }
+  const payload = serverPayload();
   buildInFlight = true;
   const buildButton = $('buildButton');
   const previousDisabled = buildButton?.disabled || false;
@@ -267,15 +276,15 @@ async function buildServerPack() {
   const saveTarget = saveMode === 'in_place'
     ? '원본 수정'
     : saveMode === 'patch_pack'
-      ? `패치 pack: ${$('outputPackPath').value}`
-      : `Save As 원본 복사: ${$('outputPackPath').value}`;
+      ? `패치 pack: ${payload.outputPath}`
+      : `Save As 원본 복사: ${payload.outputPath}`;
   state.serverMessages = [validationItem('info', '저장 중', saveTarget, {
     operationKey,
     progressStartedAt,
   })];
   renderValidation();
   try {
-    const data = await postJson('/api/build', serverPayload());
+    const data = await postJson('/api/build', payload);
     saveOperationTiming(operationKey, Date.now() - progressStartedAt);
     state.serverMessages = data.messages?.length
       ? data.messages

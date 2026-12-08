@@ -56,7 +56,7 @@ function harness() {
   for(const name of ['fillForms','renderQueue','refreshTitleSelectForElement']) c[name]=()=>{throw Error(`Eager call: ${name}`);};
   const setup = prefix => {
     calls.push(['setup',prefix]);
-    for(const suffix of ['ImageSet','Skill','Title','TraitSet','AttributeSet','EquipmentSet','CombatProfile','UnitProfile',...(prefix==='source'?['Base','Spawn']:[])]) {
+    for(const suffix of ['ModelSource','ImageSet','Skill','Title','TraitSet','AttributeSet','EquipmentSet','CombatProfile','UnitProfile',...(prefix==='source'?['Base','Spawn']:[])]) {
       c.setLazySelect(prefix+suffix,()=>{throw Error('Catalog eagerly loaded');},{value:'base',label:'Base'});
     }
   };
@@ -66,7 +66,7 @@ function harness() {
 
 for(const kind of ['patch_character','clone_character']) test(`${kind}: lazy restore preserves saved settings without changing queue`,()=>{
   const {c,node,calls}=harness();
-  const payload={targetKey:'base',displayName:'',newName:'Saved new name',imageSetKey:'saved-image',subtype:'fire',
+  const payload={targetKey:'base',modelSourceKey:'saved-female-model',displayName:'Legacy renamed hero',newName:'Saved new name',nameCulture:'korea',imageSetKey:'saved-image',subtype:'fire',
     titleSourceKey:'saved-title',attributeSetSourceKey:'attrs',combatProfileSourceKey:'donor',unitProfileSourceKey:'donor',skillSourceKey:'donor',
     sourceKeys:{base:'base',imageSet:'saved-image',title:'saved-title',attributeSet:'attrs',combatProfile:'donor',unitProfile:'donor',skill:'donor',spawn:'donor'},
     traitSet:{setKey:'trait'},equipmentSet:{setKey:'gear'},attributeSetClone:{overrides:{resolve:0}},
@@ -81,13 +81,15 @@ for(const kind of ['patch_character','clone_character']) test(`${kind}: lazy res
     assert.equal(node(p+suffix)._optionsLoaded,false,suffix);
     assert.equal(node(p+suffix)._allOptions.length,1,suffix);
   }
+  if (p === 'edit') assert.equal(node('editModelSource').value, 'saved-female-model');
   assert.equal(node(p+'ImageSet')._allOptions[0].label,'Saved image');
-  assert.equal(node(f+'Name').value,p==='source'?'Saved new name':'');
+  assert.equal(node(f+'Name').value,p==='source'?'Saved new name':'Base');
   for(const [suffix,value] of Object.entries({Weight:0,AgeRange:180,MinRound:7,MaxRound:999})) assert.equal(node(f+suffix).value,value,suffix);
   assert.equal(node(p+'AttrResolve').value,0);
   assert.equal(node(p+'Morale').value,37);
   assert.equal(c.state.skillTreeDrafts[p+':skills'].replacements.old,'new');
   if(p==='source') {
+    assert.equal(node('createNameCulture').value,'korea');
     assert.equal(node('sourceDedicatedArmourEnabled').checked,true);
     assert.equal(node('sourceDedicatedArmourValue').value,0);
     assert.equal(node('sourceMeleeDefenceBonus').value,12);

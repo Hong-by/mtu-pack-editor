@@ -48,8 +48,8 @@ WEB_STATIC_SUFFIXES = {".css", ".html", ".js"}
 PACK_CACHE = PackCache(ROOT / "work" / "pack_cache.sqlite3")
 _BUILD_LOCK = threading.Lock()
 REFERENCE_SNAPSHOT = ROOT / "work" / "reference_snapshot.json"
-REFERENCE_SNAPSHOT_VERSION = 26
-OPEN_PAYLOAD_CACHE_SCHEMA_VERSION = 27
+REFERENCE_SNAPSHOT_VERSION = 27
+OPEN_PAYLOAD_CACHE_SCHEMA_VERSION = 29
 INTERNAL_CHARACTER_CATALOG = ROOT / "work" / "internal_dbs" / "character_catalog.json"
 INTERNAL_MATERIALS_PATH = ROOT / "work" / "internal_materials" / "vanilla_mtu" / "materials.v015.json"
 INTERNAL_ASSET_MANIFEST = ROOT / "work" / "internal_materials" / "vanilla_mtu" / "asset_manifest.v015.json"
@@ -424,6 +424,33 @@ EQUIPMENT_SET_PRESETS = [
     },
 ]
 
+# Generic gold-tier equipment; keep historical character-locked armour out.
+LEGENDARY_EQUIPMENT = {
+    "검의 제왕": "3k_main_ancillary_weapon_double_edged_sword_unique",
+    "초대 예술가의 혼": "3k_main_ancillary_armour_medium_armour_metal_unique",
+    "천명의 극": "3k_main_ancillary_weapon_halberd_unique",
+    "금박갑": "3k_main_ancillary_armour_heavy_armour_wood_unique",
+    "하늘의 검": "3k_main_ancillary_weapon_ceremonial_sword_unique",
+    "깨어난 용": "3k_main_ancillary_armour_strategist_light_armour_water_unique",
+    "선조의 창": "3k_main_ancillary_weapon_two_handed_spear_unique",
+    "봉추의 가죽 갑옷": "3k_main_ancillary_armour_medium_armour_fire_unique",
+    "고귀한 자의 갑옷": "3k_main_ancillary_armour_light_armour_earth_unique",
+}
+for _base_key, _weapon, _armour in (
+    ("sentinel", "검의 제왕", "초대 예술가의 혼"),
+    ("warrior", "천명의 극", "금박갑"),
+    ("strategist", "하늘의 검", "깨어난 용"),
+    ("vanguard", "선조의 창", "봉추의 가죽 갑옷"),
+    ("commander", "검의 제왕", "고귀한 자의 갑옷"),
+):
+    _base_set = next(item for item in EQUIPMENT_SET_PRESETS if item["key"] == _base_key)
+    EQUIPMENT_SET_PRESETS.append({
+        "key": _base_key + "_legendary",
+        "label": _base_set["label"].replace(" 세트", " 전설 무기·방어구 세트"),
+        "items": [_weapon, _armour, *_base_set["items"][2:]],
+        "verifyEquipmentKeys": True,
+    })
+
 TRAIT_SET_KEY_OVERRIDES = {
     "강인함": "3k_ytr_ceo_trait_personality_land_powerful",
     "강한 힘": "3k_main_ceo_trait_physical_strong",
@@ -497,6 +524,8 @@ EQUIPMENT_SET_KEY_OVERRIDES = {
     "백색 종마": "3k_main_ancillary_mount_white_stallion",
     "적색 종마": "3k_main_ancillary_mount_red_stallion",
 }
+
+EQUIPMENT_SET_KEY_OVERRIDES.update(LEGENDARY_EQUIPMENT)
 
 _SKILL_PHRASE_LABELS: dict[str, str] = {
     "stone_bulwark": "석벽",
@@ -906,6 +935,10 @@ class WebHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/health":
             self._send_json({"ok": True})
+            return
+        if path == "/api/custom-trait-catalog":
+            from .custom_traits import effect_catalog
+            self._send_json({"effects": effect_catalog()})
             return
         if path == "/api/asset":
             self._serve_pack_asset(parse_qs(parsed.query))
@@ -1675,7 +1708,7 @@ def _open_compact_internal_material_session(path: Path) -> MaterialPackSession:
         tables = select_tables(session.payload)
         loc_files = select_loc_files(session.payload, tables)
         for path, table in session.payload.get("tables", {}).items():
-            if path.split('/')[1] in {"start_pos_characters_tables", "start_pos_factions_tables"}:
+            if path.split('/')[1] in {"start_pos_characters_tables", "start_pos_factions_tables", "frontend_faction_to_frontend_faction_leaders_tables", "frontend_faction_leader_unique_characters_tables", "frontend_characters_tables"}:
                 tables[path] = table
         for path, loc in session.payload.get("loc", {}).items():
             for key, value in loc.get("rows", {}).items():
@@ -1704,6 +1737,7 @@ def _internal_material_cache_token() -> dict[str, Any]:
         profile_resource(INTERNAL_MATERIALS_PATH, "materials.v015.json"),
         Path(__file__),
         Path(__file__).with_name("image_catalog.py"),
+        Path(__file__).with_name("data") / "vanilla_starting_factions.json",
         INTERNAL_ASSET_MANIFEST,
         PATCH_PATH,
         *catalog_paths,
@@ -1711,7 +1745,7 @@ def _internal_material_cache_token() -> dict[str, Any]:
         profile_resource(REGISTRY_PATH, "verified_ceo_registry.json"),
     ]
     return {
-        "version": 34,
+        "version": 35,
         "sourceProfile": current_profile(),
         "localAssets": _local_asset_cache_token(),
         "sources": {
@@ -3335,6 +3369,13 @@ def summarize_character_tables(
     }
 
 
+@lru_cache(maxsize=1)
+def _vanilla_starting_factions():
+    path = Path(__file__).with_name("data") / "vanilla_starting_factions.json"
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)["byTemplate"]
+
+
 def _attach_roster_factions(characters, tables, loc_text):
     factions = {str(row.get("ID")): str(row.get("faction") or "")
                 for row in tables.get("start_pos_factions", [])}
@@ -3344,10 +3385,33 @@ def _attach_roster_factions(characters, tables, loc_text):
         template = str(row.get("template") or "")
         if faction and template:
             by_template.setdefault(template, set()).add(faction)
+    # Frontend faction introductions also list named event recruits (e.g. Eul Paso).
+    # Resolve exact foreign keys, never infer a faction from a character's name.
+    leader_factions = {}
+    for row in tables.get("frontend_faction_to_frontend_faction_leaders", []):
+        if row.get("campaign_key") not in (None, "", "3k_main_campaign_map"):
+            continue
+        leader = row.get("frontend_faction_leader")
+        faction = row.get("frontend_faction")
+        if leader and faction:
+            leader_factions.setdefault(leader, set()).add(faction)
+    frontend_templates = {row.get("key"): row.get("character_generation_template")
+                          for row in tables.get("frontend_characters", [])}
+    for row in tables.get("frontend_faction_leader_unique_characters", []):
+        template = frontend_templates.get(row.get("frontend_character"))
+        if template:
+            by_template.setdefault(template, set()).update(
+                leader_factions.get(row.get("frontend_faction_leader"), set()))
     for character in characters:
+        template = character.get("key")
+        keys = by_template.get(template)
+        # Only the base profile uses the official 190 campaign fallback.
+        # Mod start positions remain authoritative; never infer from names.
+        if keys is None and current_profile() == BASE_PROFILE:
+            keys = _vanilla_starting_factions().get(template, [])
         character["rosterFactions"] = [
             {"key": key, "label": loc_text.get("factions_screen_name_" + key) or key}
-            for key in sorted(by_template.get(character.get("key"), set()))
+            for key in sorted(keys or [])
         ]
 
 
@@ -3374,6 +3438,10 @@ def _build_ceo_set_catalog(
                 )
                 key = candidates[0] if candidates else ""
                 source = "loc" if key else ""
+            if preset.get("verifyEquipmentKeys") and key:
+                from .title_registry import registry
+                if key not in registry()["ceoKeys"]:
+                    key = ""
             items.append({
                 "label": label,
                 "key": key,
@@ -3629,6 +3697,13 @@ def _is_non_character_image_path(path: str) -> bool:
 def _friendly_image_character_label(image_key: str) -> str:
     lower = image_key.lower()
     imported_labels = {
+        "hby_hero_special_i_seol": "이설",
+        "hby_hero_special_cheong_ha": "청하",
+        "hby_hero_special_gwan_yu": "관유",
+        "hby_hero_special_ma_ryeong_gi": "마령기",
+        "hby_hero_special_baek_gi": "백기",
+        "hby_hero_special_mun_chae_hui": "문채희",
+        "hby_hero_special_baek_ryeon": "백련",
         "hby_hero_special_import_silver_gaze": "[신규] 은발 백금 의상 여성",
         "hby_hero_special_import_blue_gold_general": "[신규] 흑발 청금 갑옷 여장수",
         "hby_hero_special_import_purple": "[신규] 보라 의상 여성",
@@ -5559,6 +5634,9 @@ def _read_internal_material_reference_tables(session: Any) -> dict[str, list[dic
         ],
     }
     wanted_aliases = {
+        "frontend_faction_to_frontend_faction_leaders",
+        "frontend_faction_leader_unique_characters",
+        "frontend_characters",
         "start_pos_characters",
         "start_pos_factions",
         *CHARACTER_TABLE_ALIASES,

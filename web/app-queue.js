@@ -168,7 +168,8 @@ function stageEdit() {
   const unitStatClone = unitStatCloneFrom('edit', unit, editSlug, itemNumber);
   const payload = {
     targetKey: targetTemplateKey,
-    displayName: $('editName').value.trim(),
+    customTraits: typeof customTraitSelection === 'function' ? customTraitSelection('edit') : [],
+    modelSourceKey: $('editModelSource')?.value || null,
     imageSetKey: imageSet?.key,
     targetImageToken: imageTokenFromAppearance(appearanceFromCharacter(character)),
     titleSourceKey: titleChoiceValue(titleSource),
@@ -198,12 +199,17 @@ function stageEdit() {
     kind: 'patch_character',
     type: '기존 수정',
     title: `${character.name} 수정`,
-    description: `${$('editName').value} · 칭호 ${titleSource?.titleName || titleSource?.name || '-'} · 이미지 ${imageSet?.name || '-'} · 모델 고정(${character.name}) · 트레잇 ${ceoSetDescription('trait', traitSet)} · 능력치 ${attribute?.name || '-'}${attributePatchDescription(attributeSetClone)} · 장비 ${ceoSetDescription('equipment', equipmentSet)} · 장비 수치 참조(${equipmentBrief(combat)}) · 병종 ${unit?.name || '-'}${unitStatClone ? ` · 병종 수치 ${unitStatClone.changes.map((change) => `${change.column} ${change.previousValue}→${change.value}`).join(', ')}` : ''} · 등장 이벤트 ${spawnEvent.name} · 스킬셋 ${skill?.name || '-'}`,
+    description: `${$('editName').value} · 칭호 ${titleSource?.titleName || titleSource?.name || '-'} · 이미지 ${imageSet?.name || '-'} · 모델 ${characters().find(item => item.key === payload.modelSourceKey)?.name || character.name}${payload.modelSourceKey ? ' (새 캠페인)' : ''} · 트레잇 ${ceoSetDescription('trait', traitSet)}${payload.customTraits?.length ? ' · 커스텀 '+payload.customTraits.map(t => t.name).join(', ') : ''} · 능력치 ${attribute?.name || '-'}${attributePatchDescription(attributeSetClone)} · 장비 ${ceoSetDescription('equipment', equipmentSet)} · 장비 수치 참조(${equipmentBrief(combat)}) · 병종 ${unit?.name || '-'}${unitStatClone ? ` · 병종 수치 ${unitStatClone.changes.map((change) => `${change.column} ${change.previousValue}→${change.value}`).join(', ')}` : ''} · 등장 이벤트 ${spawnEvent.name} · 스킬셋 ${skill?.name || '-'}`,
     payload,
   });
 }
 
 function stageCreate() {
+  if ($('createNameCulture').value === 'korea' && state.sourceProfile === 'vanilla-mtu-v1') {
+    state.serverMessages = [validationItem('error', '이름 문화권 확인', '한반도 이름 문화권에는 190 또는 한반도 데이터 구성이 필요합니다.')];
+    renderValidation();
+    return;
+  }
   clearReferenceEditWarning();
   const imageSet = appearanceByKey($('sourceImageSet').value);
   const selectedBase = characters().find((item) => item.key === $('sourceBase').value);
@@ -245,6 +251,8 @@ function stageCreate() {
   const unitStatClone = null;
   const payload = {
     newName: $('createName').value.trim(),
+    customTraits: typeof customTraitSelection === 'function' ? customTraitSelection('source') : [],
+    nameCulture: $('createNameCulture').value || 'source',
     sourceKeys: {
       base: base?.key,
       imageSet: imageSet?.key,
@@ -281,7 +289,7 @@ function stageCreate() {
     kind: 'clone_character',
     type: '신규 생성',
     title: `${$('createName').value || '새 장수'} 생성`,
-    description: `기본 ${base?.name || '-'} · 원본 성별 ${genderLabel(characterGenderKey(base))} · 칭호 ${titleSource?.titleName || titleSource?.name || '-'} · 트레잇 ${ceoSetDescription('trait', traitSet)} · 이미지 ${imageSet?.name || '-'} · 모델 고정(${base?.name || '-'}) · 능력치 ${attribute?.name || '-'}${attributePatchDescription(attributeSetClone)} · 장비 ${ceoSetDescription('equipment', equipmentSet)} · 장비 수치 참조(${equipmentBrief(combat)})${dedicatedArmour ? ` · 기존 장비 유지 · ${combatAdjustmentDescription(dedicatedArmour)}` : ''} · 병종 ${unit?.name || '-'} · 스킬셋 ${skill?.name || '-'} · 등장 ${spawn?.name || '-'} · 이벤트 ${spawnEvent.name}`,
+    description: `기본 ${base?.name || '-'} · 이름 문화권 ${{source: '기준 장수', han: '한나라', korea: '한반도'}[payload.nameCulture]} · 원본 성별 ${genderLabel(characterGenderKey(base))} · 칭호 ${titleSource?.titleName || titleSource?.name || '-'} · 트레잇 ${ceoSetDescription('trait', traitSet)}${payload.customTraits?.length ? ' · 커스텀 '+payload.customTraits.map(t => t.name).join(', ') : ''} · 이미지 ${imageSet?.name || '-'} · 모델 고정(${base?.name || '-'}) · 능력치 ${attribute?.name || '-'}${attributePatchDescription(attributeSetClone)} · 장비 ${ceoSetDescription('equipment', equipmentSet)} · 장비 수치 참조(${equipmentBrief(combat)})${dedicatedArmour ? ` · 기존 장비 유지 · ${combatAdjustmentDescription(dedicatedArmour)}` : ''} · 병종 ${unit?.name || '-'} · 스킬셋 ${skill?.name || '-'} · 등장 ${spawn?.name || '-'} · 이벤트 ${spawnEvent.name}`,
     payload,
   });
 }
@@ -321,7 +329,7 @@ function queuePreviewCharacter(item) {
       ...(imageSet || {}),
       isMale: base.isMale,
       templateRow: base.templateRow,
-      name: payload.displayName || base.name,
+      name: base.name,
       element: elementFromSubtype(payload.subtype || base.subtype || base.element),
     } : imageSet;
   }
@@ -412,12 +420,13 @@ function loadPatchQueueItem(item) {
   }
   prepareEditWorkflowForms(selectedCharacter(), { deferSummaries: true });
   refreshQueueRosterSelection(previousGender);
-  $('editName').value = payload.displayName ?? $('editName').value;
+  restoreQueueSelect('editModelSource', payload.modelSourceKey || '');
   restoreQueueSelect('editImageSet', payload.imageSetKey);
   restoreQueueSelect('editSubtype', payload.subtype);
   restoreQueueSelect('editTitle', payload.titleSourceKey);
   renderTitleSummary('edit', resolveTitleChoice($('editTitle').value));
   restoreQueueSelect('editTraitSet', payload.traitSet?.setKey || CEO_SET_BASE_VALUE);
+  if (typeof restoreCustomTraits === 'function') restoreCustomTraits('edit', payload.customTraits || []);
   syncCeoSetSummary('edit', 'trait', 'editTraitSet', { deferValidation: true });
   restoreQueueSelect('editAttributeSet', attributeChoiceValueFor(payload.attributeSetSourceKey));
   syncAttributeSummary('edit', 'editAttributeSet', { deferValidation: true });
@@ -452,6 +461,7 @@ function loadCloneQueueItem(item) {
   prepareCreateWorkflowForms(base || selectedCharacter(), { deferSummaries: true });
   refreshQueueRosterSelection(previousGender);
   $('createName').value = payload.newName ?? $('createName').value;
+  $('createNameCulture').value = payload.nameCulture || 'source';
   restoreQueueSelect('createGender', state.workflowGender);
   restoreQueueSelect('sourceBase', payload.sourceKeys?.base);
   restoreQueueSelect('sourceImageSet', payload.sourceKeys?.imageSet);
@@ -460,6 +470,7 @@ function loadCloneQueueItem(item) {
   restoreQueueSelect('sourceTitle', payload.sourceKeys?.title);
   renderTitleSummary('source', resolveTitleChoice($('sourceTitle').value));
   restoreQueueSelect('sourceTraitSet', payload.traitSet?.setKey || payload.sourceKeys?.traitSet || CEO_SET_BASE_VALUE);
+  if (typeof restoreCustomTraits === 'function') restoreCustomTraits('source', payload.customTraits || []);
   syncCeoSetSummary('source', 'trait', 'sourceTraitSet', { deferValidation: true });
   restoreQueueSelect('sourceAttributeSet', attributeChoiceValueFor(payload.sourceKeys?.attributeSet));
   syncAttributeSummary('source', 'sourceAttributeSet', { deferValidation: true });

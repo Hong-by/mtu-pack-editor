@@ -1,0 +1,1211 @@
+{
+  "schemaVersion": 1,
+  "campaign": "3k_main_campaign_map",
+  "description": "Official Assembly Kit 190 campaign starting affiliations; exact template matches only. Not current campaign ownership.",
+  "sources": {
+    "start_pos_characters.xml": "28cfc526c642b9126cc42c2d6d7ba491e1072869d823283792c94a0a6aacae8c",
+    "start_pos_factions.xml": "2d4dfccb62149e1df28bee7290ce106424b1c61f628517b322e68dca9a588aa1"
+  },
+  "byTemplate": {
+    "3k_cp01_template_historical_huang_gai_hero_fire": [
+      "3k_main_faction_sun_jian"
+    ],
+    "3k_dlc04_template_ancestral_mi_tuo": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_dlc04_template_historical_lady_mi_earth": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_dlc04_template_historical_liu_cheng_hero_earth": [
+      "3k_dlc04_faction_prince_liu_chong"
+    ],
+    "3k_dlc04_template_historical_lu_zhi_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_dlc04_template_historical_luo_jun_xiaoyuan_wood": [
+      "3k_dlc04_faction_prince_liu_chong"
+    ],
+    "3k_dlc04_template_historical_mi_fang_metal": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_dlc05_template_generated_lady_zhang_jinglan_hero_metal": [
+      "3k_main_faction_zhang_yan"
+    ],
+    "3k_dlc05_template_generic_bandit_metal_general_normal_f_hero": [
+      "3k_dlc05_faction_white_tiger_yan"
+    ],
+    "3k_dlc05_template_historical_chen_yu_hero_water": [
+      "3k_dlc05_faction_white_tiger_yan"
+    ],
+    "3k_dlc05_template_historical_huanglong_luo_hero_fire": [
+      "3k_dlc05_faction_white_tiger_yan"
+    ],
+    "3k_dlc05_template_historical_lady_gan_water": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_dlc05_template_historical_pan_lin_hero_water": [
+      "3k_dlc05_faction_white_tiger_yan"
+    ],
+    "3k_dlc05_template_historical_zhang_fang_hero_earth": [
+      "3k_main_faction_zhang_yan"
+    ],
+    "3k_dlc05_template_historical_zhou_bo_hero_earth": [
+      "3k_dlc05_faction_white_tiger_yan"
+    ],
+    "3k_dlc06_template_ancestral_meng_elder_nanman": [
+      "3k_dlc06_faction_nanman_king_meng_huo"
+    ],
+    "3k_dlc06_template_ancestral_zhurong_elder": [
+      "3k_dlc06_faction_nanman_lady_zhurong"
+    ],
+    "3k_dlc06_template_genereated_she_bo_hero_nanman": [
+      "3k_dlc06_faction_nanman_lady_zhurong"
+    ],
+    "3k_dlc06_template_generic_nanman_common_earth_01": [
+      "3k_dlc06_faction_nanman_jianning",
+      "3k_dlc06_faction_nanman_jinhuansanjie",
+      "3k_dlc06_faction_nanman_king_mulu",
+      "3k_dlc06_faction_nanman_zangke"
+    ],
+    "3k_dlc06_template_generic_nanman_common_earth_01__f": [
+      "3k_dlc06_faction_nanman_yongchang"
+    ],
+    "3k_dlc06_template_generic_nanman_common_earth_02": [
+      "3k_dlc06_faction_nanman_king_meng_huo",
+      "3k_dlc06_faction_nanman_zangke"
+    ],
+    "3k_dlc06_template_generic_nanman_common_earth_02__f": [
+      "3k_dlc06_faction_nanman_mangyachang"
+    ],
+    "3k_dlc06_template_generic_nanman_common_fire_01": [
+      "3k_dlc06_faction_nanman_yunnan"
+    ],
+    "3k_dlc06_template_generic_nanman_common_fire_02": [
+      "3k_dlc06_faction_nanman_king_wutugu",
+      "3k_dlc06_faction_nanman_yongchang"
+    ],
+    "3k_dlc06_template_generic_nanman_common_fire_02__f": [
+      "3k_dlc06_faction_nanman_king_wutugu"
+    ],
+    "3k_dlc06_template_generic_nanman_common_metal_01": [
+      "3k_dlc06_faction_nanman_king_meng_huo"
+    ],
+    "3k_dlc06_template_generic_nanman_common_metal_01__f": [
+      "3k_dlc06_faction_nanman_jianning",
+      "3k_dlc06_faction_nanman_jinhuansanjie"
+    ],
+    "3k_dlc06_template_generic_nanman_common_metal_02": [
+      "3k_dlc06_faction_nanman_king_duosi",
+      "3k_dlc06_faction_nanman_yunnan"
+    ],
+    "3k_dlc06_template_generic_nanman_common_metal_02__f": [
+      "3k_dlc06_faction_nanman_jianning"
+    ],
+    "3k_dlc06_template_generic_nanman_common_water_01": [
+      "3k_dlc06_faction_nanman_king_mulu"
+    ],
+    "3k_dlc06_template_generic_nanman_common_water_02": [
+      "3k_dlc06_faction_nanman_ahuinan",
+      "3k_dlc06_faction_nanman_dongtuna",
+      "3k_dlc06_faction_nanman_jiaozhi",
+      "3k_dlc06_faction_nanman_yang_feng",
+      "3k_dlc06_faction_nanman_zangke"
+    ],
+    "3k_dlc06_template_generic_nanman_common_wood_01": [
+      "3k_dlc06_faction_nanman_jiangyang",
+      "3k_dlc06_faction_nanman_king_duosi",
+      "3k_dlc06_faction_nanman_mangyachang",
+      "3k_dlc06_faction_nanman_yunnan"
+    ],
+    "3k_dlc06_template_generic_nanman_common_wood_01__f": [
+      "3k_dlc06_faction_nanman_king_shamoke",
+      "3k_dlc06_faction_nanman_king_wutugu",
+      "3k_dlc06_faction_nanman_yongchang"
+    ],
+    "3k_dlc06_template_generic_nanman_common_wood_02": [
+      "3k_dlc06_faction_nanman_tu_an",
+      "3k_dlc06_faction_nanman_zangke"
+    ],
+    "3k_dlc06_template_generic_nanman_common_wood_02__f": [
+      "3k_dlc06_faction_nanman_jianning"
+    ],
+    "3k_dlc06_template_generic_nanman_exceptional_fire": [
+      "3k_dlc06_faction_nanman_lady_zhurong",
+      "3k_dlc06_faction_nanman_tu_an"
+    ],
+    "3k_dlc06_template_generic_nanman_exceptional_fire__f": [
+      "3k_dlc06_faction_nanman_tu_an"
+    ],
+    "3k_dlc06_template_generic_nanman_exceptional_metal": [
+      "3k_dlc06_faction_nanman_king_mulu"
+    ],
+    "3k_dlc06_template_generic_nanman_exceptional_water": [
+      "3k_dlc06_faction_nanman_dongtuna",
+      "3k_dlc06_faction_nanman_jiangyang",
+      "3k_dlc06_faction_nanman_mangyachang"
+    ],
+    "3k_dlc06_template_generic_nanman_exceptional_water__f": [
+      "3k_dlc06_faction_nanman_jiangyang"
+    ],
+    "3k_dlc06_template_generic_nanman_exceptional_wood": [
+      "3k_dlc06_faction_nanman_xi_ni",
+      "3k_dlc06_faction_nanman_yang_feng"
+    ],
+    "3k_dlc06_template_generic_nanman_rare_earth": [
+      "3k_dlc06_faction_nanman_dongtuna",
+      "3k_dlc06_faction_nanman_xi_ni"
+    ],
+    "3k_dlc06_template_generic_nanman_rare_fire": [
+      "3k_dlc06_faction_nanman_ahuinan",
+      "3k_dlc06_faction_nanman_jiaozhi",
+      "3k_dlc06_faction_nanman_jinhuansanjie",
+      "3k_dlc06_faction_nanman_lady_zhurong"
+    ],
+    "3k_dlc06_template_generic_nanman_rare_fire__f": [
+      "3k_dlc06_faction_nanman_king_wutugu"
+    ],
+    "3k_dlc06_template_generic_nanman_rare_metal": [
+      "3k_dlc06_faction_nanman_ahuinan",
+      "3k_dlc06_faction_nanman_jiaozhi"
+    ],
+    "3k_dlc06_template_generic_nanman_rare_metal__f": [
+      "3k_dlc06_faction_nanman_xi_ni"
+    ],
+    "3k_dlc06_template_generic_nanman_rare_water": [
+      "3k_dlc06_faction_nanman_jiangyang",
+      "3k_dlc06_faction_nanman_king_meng_huo",
+      "3k_dlc06_faction_nanman_king_shamoke",
+      "3k_dlc06_faction_nanman_yang_feng"
+    ],
+    "3k_dlc06_template_generic_nanman_rare_wood": [
+      "3k_dlc06_faction_nanman_jiaozhi"
+    ],
+    "3k_dlc06_template_generic_nanman_rare_wood__f": [
+      "3k_dlc06_faction_nanman_king_duosi"
+    ],
+    "3k_dlc06_template_generic_qu_pan_hero_metal": [
+      "3k_dlc06_faction_jiuzhen"
+    ],
+    "3k_dlc06_template_historical_ahuinan_hero_nanman": [
+      "3k_dlc06_faction_nanman_ahuinan"
+    ],
+    "3k_dlc06_template_historical_bao_li_nanman": [
+      "3k_dlc06_faction_nanman_king_mulu"
+    ],
+    "3k_dlc06_template_historical_dailaidongzhu_hero_nanman": [
+      "3k_dlc06_faction_nanman_lady_zhurong"
+    ],
+    "3k_dlc06_template_historical_dongtuna_hero_nanman": [
+      "3k_dlc06_faction_nanman_dongtuna"
+    ],
+    "3k_dlc06_template_historical_jinhuansanjie_hero_nanman": [
+      "3k_dlc06_faction_nanman_jinhuansanjie"
+    ],
+    "3k_dlc06_template_historical_king_duosi_hero_nanman": [
+      "3k_dlc06_faction_nanman_king_duosi"
+    ],
+    "3k_dlc06_template_historical_king_meng_huo_hero_nanman": [
+      "3k_dlc06_faction_nanman_king_meng_huo"
+    ],
+    "3k_dlc06_template_historical_king_mulu_hero_nanman": [
+      "3k_dlc06_faction_nanman_king_mulu"
+    ],
+    "3k_dlc06_template_historical_king_shamoke_hero_nanman": [
+      "3k_dlc06_faction_nanman_king_shamoke"
+    ],
+    "3k_dlc06_template_historical_king_wutugu_hero_nanman": [
+      "3k_dlc06_faction_nanman_king_wutugu"
+    ],
+    "3k_dlc06_template_historical_lady_zhurong_hero_nanman": [
+      "3k_dlc06_faction_nanman_lady_zhurong"
+    ],
+    "3k_dlc06_template_historical_mangyachang_hero_nanman": [
+      "3k_dlc06_faction_nanman_mangyachang"
+    ],
+    "3k_dlc06_template_historical_meng_jie_hero_nanman": [
+      "3k_dlc06_faction_nanman_king_meng_huo"
+    ],
+    "3k_dlc06_template_historical_meng_you_hero_nanman": [
+      "3k_dlc06_faction_nanman_king_meng_huo"
+    ],
+    "3k_dlc06_template_historical_shamoke_father_placeholder": [
+      "3k_dlc06_faction_nanman_king_shamoke"
+    ],
+    "3k_dlc06_template_historical_shamoke_generic_placeholder": [
+      "3k_dlc06_faction_nanman_king_shamoke"
+    ],
+    "3k_dlc06_template_historical_shamoke_mother_placeholder": [
+      "3k_dlc06_faction_nanman_king_shamoke"
+    ],
+    "3k_dlc06_template_historical_shamoke_sister_placeholder": [
+      "3k_dlc06_faction_nanman_king_shamoke"
+    ],
+    "3k_dlc06_template_historical_shi_xin_hero_wood": [
+      "3k_main_faction_shi_xie"
+    ],
+    "3k_dlc06_template_historical_tu_an_hero_nanman": [
+      "3k_dlc06_faction_nanman_tu_an"
+    ],
+    "3k_dlc06_template_historical_xi_ni_hero_nanman": [
+      "3k_dlc06_faction_nanman_xi_ni"
+    ],
+    "3k_dlc06_template_historical_yang_feng_hero_nanman": [
+      "3k_dlc06_faction_nanman_yang_feng"
+    ],
+    "3k_dlc07_template_historical_liu_dan_hero_wood": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_dlc07_template_historical_liu_fan_hero_earth": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_dlc07_template_historical_liu_mao_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_ancestral_cai_feng": [
+      "3k_main_faction_cai_mao"
+    ],
+    "3k_main_template_ancestral_cao_bao": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_ancestral_cao_chi": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_ancestral_cao_jie": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_ancestral_cao_teng": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_ancestral_dong_junya": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_ancestral_kong_zhou": [
+      "3k_main_faction_kong_rong"
+    ],
+    "3k_main_template_ancestral_liu_hong": [
+      "3k_main_faction_liu_bei"
+    ],
+    "3k_main_template_ancestral_liu_shu": [
+      "3k_main_faction_liu_yu"
+    ],
+    "3k_main_template_ancestral_liu_xiong": [
+      "3k_main_faction_liu_bei"
+    ],
+    "3k_main_template_ancestral_liu_yu": [
+      "3k_main_faction_liu_dai"
+    ],
+    "3k_main_template_ancestral_ma_ping": [
+      "3k_main_faction_ma_teng"
+    ],
+    "3k_main_template_ancestral_shi_ci": [
+      "3k_main_faction_shi_xie"
+    ],
+    "3k_main_template_ancestral_sun_zhong": [
+      "3k_main_faction_sun_jian"
+    ],
+    "3k_main_template_ancestral_xiahou": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_ancestral_yan_yang": [
+      "3k_dlc05_faction_white_tiger_yan"
+    ],
+    "3k_main_template_ancestral_yuan_feng": [
+      "3k_main_faction_yuan_shao"
+    ],
+    "3k_main_template_generated_han_chong_hero_wood": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_generated_han_tong_hero_wood": [
+      "3k_main_faction_han_fu"
+    ],
+    "3k_main_template_generated_han_xin_hero_fire": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_generated_lady_cai_qinting_hero_earth": [
+      "3k_main_faction_cai_mao"
+    ],
+    "3k_main_template_generated_lady_dong_li_hero_metal": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_generated_lady_gao_zhulan_hero_metal": [
+      "3k_main_faction_gao_gan"
+    ],
+    "3k_main_template_generated_lady_gongsun_jinting_hero_water": [
+      "3k_main_faction_gongsun_zan"
+    ],
+    "3k_main_template_generated_lady_gongsun_tingping_hero_metal": [
+      "3k_main_faction_gongsun_du"
+    ],
+    "3k_main_template_generated_lady_han_anyue_hero_metal": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_generated_lady_han_lian_hero_earth": [
+      "3k_main_faction_han_fu"
+    ],
+    "3k_main_template_generated_lady_han_ruilan_hero_earth": [
+      "3k_main_faction_han_fu"
+    ],
+    "3k_main_template_generated_lady_han_wanwan_hero_metal": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_generated_lady_huang_anbao_hero_water": [
+      "3k_main_faction_huang_zu"
+    ],
+    "3k_main_template_generated_lady_huang_yingxiu_hero_metal": [
+      "3k_main_faction_huang_zu"
+    ],
+    "3k_main_template_generated_lady_jia_minxiang_hero_earth": [
+      "3k_main_faction_jia_long"
+    ],
+    "3k_main_template_generated_lady_kong_yurui_hero_water": [
+      "3k_main_faction_kong_zhou"
+    ],
+    "3k_main_template_generated_lady_liu_huimin_hero_earth": [
+      "3k_main_faction_liu_dai"
+    ],
+    "3k_main_template_generated_lady_liu_jiejie_hero_earth": [
+      "3k_main_faction_liu_yao"
+    ],
+    "3k_main_template_generated_lady_liu_mengan_hero_water": [
+      "3k_main_faction_liu_yan"
+    ],
+    "3k_main_template_generated_lady_liu_min_hero_water": [
+      "3k_main_faction_liu_biao"
+    ],
+    "3k_main_template_generated_lady_liu_pingming_hero_metal": [
+      "3k_main_faction_liu_yao"
+    ],
+    "3k_main_template_generated_lady_liu_yanglan_hero_water": [
+      "3k_main_faction_liu_dai"
+    ],
+    "3k_main_template_generated_lady_liu_zhi_hero_earth": [
+      "3k_main_faction_liu_yu"
+    ],
+    "3k_main_template_generated_lady_ma_lanli_hero_metal": [
+      "3k_main_faction_ma_teng"
+    ],
+    "3k_main_template_generated_lady_shi_jiejin_hero_water": [
+      "3k_main_faction_shi_xie"
+    ],
+    "3k_main_template_generated_lady_wang_baolan_hero_water": [
+      "3k_main_faction_wang_kuang"
+    ],
+    "3k_main_template_generated_lady_wang_fangyue_hero_water": [
+      "3k_main_faction_wang_kuang"
+    ],
+    "3k_main_template_generated_lady_wang_lanlan_hero_earth": [
+      "3k_main_faction_wang_kuang"
+    ],
+    "3k_main_template_generated_lady_wang_liting_hero_metal": [
+      "3k_main_faction_wang_kuang"
+    ],
+    "3k_main_template_generated_lady_wang_qinmeng_hero_earth": [
+      "3k_main_faction_wang_lang"
+    ],
+    "3k_main_template_generated_lady_ze_ningqin_hero_metal": [
+      "3k_main_faction_zhai_rong"
+    ],
+    "3k_main_template_generated_lady_ze_yue_hero_metal": [
+      "3k_main_faction_zhai_rong"
+    ],
+    "3k_main_template_generated_lady_zhang_jieyan_hero_earth": [
+      "3k_main_faction_zhang_lu"
+    ],
+    "3k_main_template_generated_lady_zhang_liyan_hero_earth": [
+      "3k_main_faction_zhang_yang"
+    ],
+    "3k_main_template_generated_lady_zhang_shangxiu_hero_water": [
+      "3k_main_faction_zhang_yang"
+    ],
+    "3k_main_template_generated_lady_zhang_xiangyang_hero_metal": [
+      "3k_main_faction_zhang_yang"
+    ],
+    "3k_main_template_generated_lady_zhang_yanyan_hero_earth": [
+      "3k_main_faction_zhang_yang"
+    ],
+    "3k_main_template_generated_lady_zhang_zhumeng_hero_metal": [
+      "3k_main_faction_zhang_chao"
+    ],
+    "3k_main_template_generated_wang_shu_hero_water": [
+      "3k_main_faction_wang_lang"
+    ],
+    "3k_main_template_generated_ze_bu_hero_wood": [
+      "3k_main_faction_zhai_rong"
+    ],
+    "3k_main_template_generic_earth_envoy_normal_m_hero": [
+      "3k_dlc06_faction_jiuzhen"
+    ],
+    "3k_main_template_generic_earth_general_normal_f_hero": [
+      "3k_main_faction_gaoliang"
+    ],
+    "3k_main_template_generic_fire_general_normal_m_hero": [
+      "3k_dlc06_faction_jiuzhen",
+      "3k_main_faction_gaoliang",
+      "3k_main_faction_nanhai",
+      "3k_main_faction_yulin"
+    ],
+    "3k_main_template_generic_metal_agent_normal_m_hero": [
+      "3k_dlc06_faction_jiuzhen"
+    ],
+    "3k_main_template_generic_water_agent_normal_f_hero": [
+      "3k_dlc06_faction_jiuzhen"
+    ],
+    "3k_main_template_generic_water_envoy_normal_f_hero": [
+      "3k_main_faction_yulin"
+    ],
+    "3k_main_template_generic_water_governor_normal_m_hero": [
+      "3k_main_faction_yulin"
+    ],
+    "3k_main_template_generic_wood_agent_normal_m_hero": [
+      "3k_main_faction_gaoliang",
+      "3k_main_faction_yulin"
+    ],
+    "3k_main_template_generic_wood_governor_normal_m_hero": [
+      "3k_dlc06_faction_jiuzhen"
+    ],
+    "3k_main_template_historical_bao_xin_hero_metal": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_bian_rang_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_cai_he_hero_metal": [
+      "3k_main_faction_cai_mao"
+    ],
+    "3k_main_template_historical_cai_mao_hero_fire": [
+      "3k_main_faction_cai_mao"
+    ],
+    "3k_main_template_historical_cai_xun_hero_earth": [
+      "3k_main_faction_cai_mao"
+    ],
+    "3k_main_template_historical_cai_yong_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_cai_zhong_hero_wood": [
+      "3k_main_faction_cai_mao"
+    ],
+    "3k_main_template_historical_cao_ang_hero_wood": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_historical_cao_cao_hero_earth": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_historical_cao_pi_hero_earth": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_historical_cao_ren_hero_earth": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_historical_cao_song_hero_earth": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_historical_chang_xia_hero_metal": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_chen_chao_hero_fire": [
+      "3k_main_faction_liu_yan"
+    ],
+    "3k_main_template_historical_chen_gong_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_chen_heng_hero_metal": [
+      "3k_main_faction_liu_yao"
+    ],
+    "3k_main_template_historical_chen_ji_hero_earth": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_chen_jiu_hero_wood": [
+      "3k_main_faction_huang_zu"
+    ],
+    "3k_main_template_historical_cheng_pu_hero_metal": [
+      "3k_main_faction_sun_jian"
+    ],
+    "3k_main_template_historical_cheng_yi_hero_wood": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_historical_chenggong_ying_hero_fire": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_historical_congqian_hero_metal": [
+      "3k_main_faction_zheng_jiang"
+    ],
+    "3k_main_template_historical_cui_jun_hero_metal": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_cui_lie_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_deng_sheng_hero_fire": [
+      "3k_main_faction_gao_gan"
+    ],
+    "3k_main_template_historical_deng_yuan_hero_earth": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_dong_cheng_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_dong_min_hero_earth": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_dong_zhuo_hero_fire": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_du_ji_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_fan_chou_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_fan_min_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_fu_gan_hero_water": [
+      "3k_main_faction_ma_teng"
+    ],
+    "3k_main_template_historical_gao_gan_hero_metal": [
+      "3k_main_faction_gao_gan"
+    ],
+    "3k_main_template_historical_gao_rou_hero_water": [
+      "3k_main_faction_gao_gan"
+    ],
+    "3k_main_template_historical_geng_wu_hero_earth": [
+      "3k_main_faction_han_fu"
+    ],
+    "3k_main_template_historical_gongsun_du_hero_metal": [
+      "3k_main_faction_gongsun_du"
+    ],
+    "3k_main_template_historical_gongsun_gong_hero_earth": [
+      "3k_main_faction_gongsun_du"
+    ],
+    "3k_main_template_historical_gongsun_kang_hero_earth": [
+      "3k_main_faction_gongsun_du"
+    ],
+    "3k_main_template_historical_gongsun_xu_hero_metal": [
+      "3k_main_faction_gongsun_zan"
+    ],
+    "3k_main_template_historical_gongsun_zan_hero_fire": [
+      "3k_main_faction_gongsun_zan"
+    ],
+    "3k_main_template_historical_guan_chun_hero_water": [
+      "3k_main_faction_han_fu"
+    ],
+    "3k_main_template_historical_guan_jing_hero_water": [
+      "3k_main_faction_gongsun_zan"
+    ],
+    "3k_main_template_historical_guan_yu_hero_wood": [
+      "3k_main_faction_liu_bei"
+    ],
+    "3k_main_template_historical_guo_jia_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_guo_si_hero_fire": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_han_fu_hero_earth": [
+      "3k_main_faction_han_fu"
+    ],
+    "3k_main_template_historical_han_hao_hero_wood": [
+      "3k_main_faction_wang_kuang"
+    ],
+    "3k_main_template_historical_han_rong_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_han_sui_hero_metal": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_historical_hua_xin_hero_water": [
+      "3k_main_faction_liu_yao"
+    ],
+    "3k_main_template_historical_huan_dian_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_huang_she_hero_metal": [
+      "3k_main_faction_huang_zu"
+    ],
+    "3k_main_template_historical_huang_wan_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_huang_zhong_hero_metal": [
+      "3k_main_faction_liu_biao"
+    ],
+    "3k_main_template_historical_huang_zu_hero_wood": [
+      "3k_main_faction_huang_zu"
+    ],
+    "3k_main_template_historical_huangfu_song_hero_metal": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_huanglong_hero_fire": [
+      "3k_main_faction_zhang_yan"
+    ],
+    "3k_main_template_historical_ji_ling_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_jia_cong_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_jia_long_hero_metal": [
+      "3k_main_faction_jia_long"
+    ],
+    "3k_main_template_historical_jia_xu_hero_water": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_jian_yong_hero_metal": [
+      "3k_main_faction_liu_bei"
+    ],
+    "3k_main_template_historical_ju_jun_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_ju_shou_hero_water": [
+      "3k_main_faction_han_fu"
+    ],
+    "3k_main_template_historical_kong_rong_hero_water": [
+      "3k_main_faction_kong_rong"
+    ],
+    "3k_main_template_historical_kong_zhou_hero_water": [
+      "3k_main_faction_kong_zhou"
+    ],
+    "3k_main_template_historical_kuai_liang_hero_water": [
+      "3k_main_faction_liu_biao"
+    ],
+    "3k_main_template_historical_kuai_yue_hero_water": [
+      "3k_main_faction_liu_biao"
+    ],
+    "3k_main_template_historical_lady_bian_huilan_hero_wood": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_historical_lady_cai_yuxiang_hero_earth": [
+      "3k_main_faction_liu_biao"
+    ],
+    "3k_main_template_historical_lady_dong_peishan_hero_earth": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_lady_feng_hero_water": [
+      "3k_main_faction_yuan_shu"
+    ],
+    "3k_main_template_historical_lady_liu_limin_hero_earth": [
+      "3k_main_faction_yuan_shao"
+    ],
+    "3k_main_template_historical_lady_lu_zheng_hero_water": [
+      "3k_main_faction_zheng_jiang"
+    ],
+    "3k_main_template_historical_lady_sun_shangxiang_hero_fire": [
+      "3k_main_faction_sun_jian"
+    ],
+    "3k_main_template_historical_lady_wu_minyu_hero_earth": [
+      "3k_main_faction_sun_jian"
+    ],
+    "3k_main_template_historical_lady_yuan_anyang_hero_earth": [
+      "3k_main_faction_yuan_shu"
+    ],
+    "3k_main_template_historical_lady_zheng_jiang_hero_wood": [
+      "3k_main_faction_zheng_jiang"
+    ],
+    "3k_main_template_historical_li_damu_hero_wood": [
+      "3k_main_faction_zhang_yan"
+    ],
+    "3k_main_template_historical_li_jue_hero_fire": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_li_kan_hero_fire": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_historical_li_ru_hero_water": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_li_xiu_hero_water": [
+      "3k_main_faction_zhang_lu"
+    ],
+    "3k_main_template_historical_liang_mao_hero_water": [
+      "3k_main_faction_gongsun_du"
+    ],
+    "3k_main_template_historical_liang_xing_hero_metal": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_historical_liu_bei_hero_earth": [
+      "3k_main_faction_liu_bei"
+    ],
+    "3k_main_template_historical_liu_biao_hero_earth": [
+      "3k_main_faction_liu_biao"
+    ],
+    "3k_main_template_historical_liu_chong_hero_earth": [
+      "3k_dlc04_faction_prince_liu_chong"
+    ],
+    "3k_main_template_historical_liu_cong_hero_earth": [
+      "3k_main_faction_liu_biao"
+    ],
+    "3k_main_template_historical_liu_dai_hero_water": [
+      "3k_main_faction_liu_dai"
+    ],
+    "3k_main_template_historical_liu_he_hero_water": [
+      "3k_main_faction_liu_yu"
+    ],
+    "3k_main_template_historical_liu_ji_hero_fire": [
+      "3k_main_faction_liu_yao"
+    ],
+    "3k_main_template_historical_liu_qi_hero_earth": [
+      "3k_main_faction_liu_biao"
+    ],
+    "3k_main_template_historical_liu_shang_hero_metal": [
+      "3k_main_faction_liu_yao"
+    ],
+    "3k_main_template_historical_liu_shao_hero_wood": [
+      "3k_main_faction_liu_yao"
+    ],
+    "3k_main_template_historical_liu_yan_hero_water": [
+      "3k_main_faction_liu_yan"
+    ],
+    "3k_main_template_historical_liu_yao_hero_earth": [
+      "3k_main_faction_liu_yao"
+    ],
+    "3k_main_template_historical_liu_yu_hero_earth": [
+      "3k_main_faction_liu_yu"
+    ],
+    "3k_main_template_historical_liu_zhang_hero_earth": [
+      "3k_main_faction_liu_yan"
+    ],
+    "3k_main_template_historical_lou_gui_hero_fire": [
+      "3k_main_faction_liu_biao"
+    ],
+    "3k_main_template_historical_lu_bu_hero_fire": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_lu_fan_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_lu_gong_hero_fire": [
+      "3k_main_faction_huang_zu"
+    ],
+    "3k_main_template_historical_lu_kang_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_lu_su_hero_water": [
+      "3k_main_faction_sun_jian"
+    ],
+    "3k_main_template_historical_ma_chao_hero_fire": [
+      "3k_main_faction_ma_teng"
+    ],
+    "3k_main_template_historical_ma_teng_hero_fire": [
+      "3k_main_faction_ma_teng"
+    ],
+    "3k_main_template_historical_ma_tie_hero_fire": [
+      "3k_main_faction_ma_teng"
+    ],
+    "3k_main_template_historical_ma_wan_hero_fire": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_historical_ma_xiu_hero_fire": [
+      "3k_main_faction_ma_teng"
+    ],
+    "3k_main_template_historical_mao_jie_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_mi_zhu_hero_water": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_main_template_historical_niu_fu_hero_fire": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_pang_de_hero_wood": [
+      "3k_main_faction_ma_teng"
+    ],
+    "3k_main_template_historical_qu_gong_hero_wood": [
+      "3k_main_faction_zheng_jiang"
+    ],
+    "3k_main_template_historical_quan_rou_hero_wood": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_que_xuan_hero_water": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_main_template_historical_ren_qi_hero_fire": [
+      "3k_main_faction_liu_yan"
+    ],
+    "3k_main_template_historical_shen_pei_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_sheng_xian_hero_water": [
+      "3k_dlc05_faction_sheng_xian"
+    ],
+    "3k_main_template_historical_shi_hui_hero_earth": [
+      "3k_main_faction_shi_xie"
+    ],
+    "3k_main_template_historical_shi_xie_hero_water": [
+      "3k_main_faction_shi_xie"
+    ],
+    "3k_main_template_historical_shi_yi_hero_metal": [
+      "3k_main_faction_shi_xie"
+    ],
+    "3k_main_template_historical_shi_yi_hero_water": [
+      "3k_main_faction_kong_rong"
+    ],
+    "3k_main_template_historical_shisun_rui_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_su_fei_hero_fire": [
+      "3k_main_faction_huang_zu"
+    ],
+    "3k_main_template_historical_sui_gu_hero_metal": [
+      "3k_main_faction_zhang_yang"
+    ],
+    "3k_main_template_historical_sun_ce_hero_fire": [
+      "3k_main_faction_sun_jian"
+    ],
+    "3k_main_template_historical_sun_jian_hero_metal": [
+      "3k_main_faction_sun_jian"
+    ],
+    "3k_main_template_historical_sun_qian_hero_water": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_main_template_historical_sun_quan_hero_earth": [
+      "3k_main_faction_sun_jian"
+    ],
+    "3k_main_template_historical_sun_shao_hero_metal": [
+      "3k_main_faction_kong_rong"
+    ],
+    "3k_main_template_historical_taishi_ci_hero_metal": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_tao_qian_hero_water": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_main_template_historical_tao_shang_hero_metal": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_main_template_historical_tao_ying_hero_wood": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_main_template_historical_tian_chou_hero_water": [
+      "3k_main_faction_liu_yu"
+    ],
+    "3k_main_template_historical_tian_fen_hero_metal": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_tian_feng_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_tian_kai_hero_earth": [
+      "3k_main_faction_gongsun_zan"
+    ],
+    "3k_main_template_historical_wang_dang_hero_water": [
+      "3k_main_faction_zhang_yan"
+    ],
+    "3k_main_template_historical_wang_hong_hero_earth": [
+      "3k_main_faction_liu_dai"
+    ],
+    "3k_main_template_historical_wang_kuang_hero_metal": [
+      "3k_main_faction_wang_kuang"
+    ],
+    "3k_main_template_historical_wang_lang_hero_earth": [
+      "3k_main_faction_wang_lang"
+    ],
+    "3k_main_template_historical_wang_su_hero_metal": [
+      "3k_main_faction_wang_lang"
+    ],
+    "3k_main_template_historical_wang_xiu_hero_earth": [
+      "3k_main_faction_kong_rong"
+    ],
+    "3k_main_template_historical_wang_yu_hero_metal": [
+      "3k_main_faction_liu_dai"
+    ],
+    "3k_main_template_historical_wang_yun_hero_earth": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_wei_huang_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_wei_jie_hero_wood": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_wei_you_hero_water": [
+      "3k_main_faction_liu_yu"
+    ],
+    "3k_main_template_historical_wen_chou_hero_wood": [
+      "3k_main_faction_yuan_shao"
+    ],
+    "3k_main_template_historical_xia_zhao_hero_metal": [
+      "3k_main_faction_gao_gan"
+    ],
+    "3k_main_template_historical_xiahou_dun_hero_wood": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_historical_xiahou_yuan_hero_fire": [
+      "3k_main_faction_cao_cao"
+    ],
+    "3k_main_template_historical_xianyu_fu_hero_fire": [
+      "3k_main_faction_liu_yu"
+    ],
+    "3k_main_template_historical_xianyu_yin_hero_wood": [
+      "3k_main_faction_liu_yu"
+    ],
+    "3k_main_template_historical_xin_ping_hero_wood": [
+      "3k_main_faction_han_fu"
+    ],
+    "3k_main_template_historical_xu_huang_hero_metal": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_xu_jing_hero_water": [
+      "3k_main_faction_kong_zhou"
+    ],
+    "3k_main_template_historical_xu_rong_hero_fire": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_xu_shao_hero_water": [
+      "3k_main_faction_zhai_rong"
+    ],
+    "3k_main_template_historical_xu_you_hero_water": [
+      "3k_main_faction_yuan_shao"
+    ],
+    "3k_main_template_historical_xuan_fan_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_xue_li_hero_metal": [
+      "3k_main_faction_liu_yao"
+    ],
+    "3k_main_template_historical_xun_you_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_xun_yu_hero_water": [
+      "3k_main_faction_han_fu"
+    ],
+    "3k_main_template_historical_yan_baihu_hero_metal": [
+      "3k_dlc05_faction_white_tiger_yan"
+    ],
+    "3k_main_template_historical_yan_gang_hero_metal": [
+      "3k_main_faction_gongsun_zan"
+    ],
+    "3k_main_template_historical_yan_liang_hero_fire": [
+      "3k_main_faction_yuan_shao"
+    ],
+    "3k_main_template_historical_yan_pu_hero_water": [
+      "3k_main_faction_zhang_lu"
+    ],
+    "3k_main_template_historical_yan_xiang_hero_water": [
+      "3k_main_faction_yuan_shu"
+    ],
+    "3k_main_template_historical_yan_xing_hero_metal": [
+      "3k_main_faction_han_sui"
+    ],
+    "3k_main_template_historical_yan_yu_hero_wood": [
+      "3k_dlc05_faction_white_tiger_yan"
+    ],
+    "3k_main_template_historical_yang_biao_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_yang_bo_hero_metal": [
+      "3k_main_faction_zhang_lu"
+    ],
+    "3k_main_template_historical_yang_chou_hero_water": [
+      "3k_main_faction_zhang_yang"
+    ],
+    "3k_main_template_historical_yang_feng_hero_wood": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_yang_hong_hero_metal": [
+      "3k_main_faction_yuan_shu"
+    ],
+    "3k_main_template_historical_yang_ren_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_yang_song_hero_earth": [
+      "3k_main_faction_zhang_lu"
+    ],
+    "3k_main_template_historical_yang_yi_hero_fire": [
+      "3k_main_faction_gongsun_du"
+    ],
+    "3k_main_template_historical_yang_zhong_hero_metal": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_yin_li_hero_metal": [
+      "3k_main_faction_zheng_jiang"
+    ],
+    "3k_main_template_historical_ying_shao_hero_fire": [
+      "3k_main_faction_yulin"
+    ],
+    "3k_main_template_historical_yu_du_hero_fire": [
+      "3k_main_faction_zhang_yan"
+    ],
+    "3k_main_template_historical_yu_fan_hero_water": [
+      "3k_main_faction_wang_lang"
+    ],
+    "3k_main_template_historical_yu_jin_hero_metal": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_yuan_huan_hero_earth": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_yuan_shang_hero_earth": [
+      "3k_main_faction_yuan_shao"
+    ],
+    "3k_main_template_historical_yuan_shao_hero_earth": [
+      "3k_main_faction_yuan_shao"
+    ],
+    "3k_main_template_historical_yuan_shu_hero_earth": [
+      "3k_main_faction_yuan_shu"
+    ],
+    "3k_main_template_historical_yuan_tan_hero_earth": [
+      "3k_main_faction_yuan_shao"
+    ],
+    "3k_main_template_historical_yuan_xi_hero_earth": [
+      "3k_main_faction_yuan_shao"
+    ],
+    "3k_main_template_historical_yuan_yao_hero_earth": [
+      "3k_main_faction_yuan_shu"
+    ],
+    "3k_main_template_historical_zang_ba_hero_wood": [
+      "3k_main_faction_tao_qian"
+    ],
+    "3k_main_template_historical_zang_hong_hero_metal": [
+      "3k_main_faction_zhang_chao"
+    ],
+    "3k_main_template_historical_zao_zhi_hero_wood": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_ze_rong_hero_fire": [
+      "3k_main_faction_zhai_rong"
+    ],
+    "3k_main_template_historical_zhang_chao_hero_water": [
+      "3k_main_faction_zhang_chao"
+    ],
+    "3k_main_template_historical_zhang_cheng_hero_water": [
+      "3k_main_faction_yuan_shu"
+    ],
+    "3k_main_template_historical_zhang_fei_hero_fire": [
+      "3k_main_faction_liu_bei"
+    ],
+    "3k_main_template_historical_zhang_fu_hero_wood": [
+      "3k_main_faction_zhang_lu"
+    ],
+    "3k_main_template_historical_zhang_guang_hero_wood": [
+      "3k_main_faction_zhang_lu"
+    ],
+    "3k_main_template_historical_zhang_he_hero_fire": [
+      "3k_main_faction_han_fu"
+    ],
+    "3k_main_template_historical_zhang_hong_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_zhang_hu_hero_metal": [
+      "3k_main_faction_huang_zu"
+    ],
+    "3k_main_template_historical_zhang_liao_hero_metal": [
+      "3k_main_faction_dong_zhuo"
+    ],
+    "3k_main_template_historical_zhang_lu_hero_wood": [
+      "3k_main_faction_zhang_lu"
+    ],
+    "3k_main_template_historical_zhang_miao_hero_water": [
+      "3k_main_faction_zhang_chao"
+    ],
+    "3k_main_template_historical_zhang_min_hero_water": [
+      "3k_main_faction_shi_xie"
+    ],
+    "3k_main_template_historical_zhang_ya_hero_metal": [
+      "3k_main_faction_wang_lang"
+    ],
+    "3k_main_template_historical_zhang_yan_hero_wood": [
+      "3k_main_faction_zhang_yan"
+    ],
+    "3k_main_template_historical_zhang_yang_hero_earth": [
+      "3k_main_faction_zhang_yang"
+    ],
+    "3k_main_template_historical_zhang_yun_hero_water": [
+      "3k_main_faction_cai_mao"
+    ],
+    "3k_main_template_historical_zhao_qian_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_zhao_wei_hero_water": [
+      "3k_main_faction_jia_long"
+    ],
+    "3k_main_template_historical_zhao_wen_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_zhao_yun_hero_metal": [
+      "3k_main_faction_gongsun_zan"
+    ],
+    "3k_main_template_historical_zheng_tai_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_zheng_xuan_hero_water": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_zheng_yan_hero_wood": [
+      "3k_main_faction_kong_rong"
+    ],
+    "3k_main_template_historical_zhou_huan_hero_water": [
+      "3k_main_faction_gaoliang"
+    ],
+    "3k_main_template_historical_zhou_tai_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_main_template_historical_zhu_fu_hero_water": [
+      "3k_dlc05_faction_zhu_fu"
+    ],
+    "3k_main_template_historical_zhu_gui_hero_water": [
+      "3k_main_faction_liu_yan"
+    ],
+    "3k_main_template_historical_zhu_jun_hero_fire": [
+      "3k_main_faction_han_empire"
+    ],
+    "3k_ytr_template_generated_gongxu_yan_hero_metal": [
+      "3k_main_faction_yellow_turban_generic"
+    ],
+    "3k_ytr_template_generic_metal_agent_normal_m_hero": [
+      "3k_main_faction_yellow_turban_generic"
+    ],
+    "3k_ytr_template_generic_water_governor_normal_m_hero": [
+      "3k_main_faction_yellow_turban_generic"
+    ],
+    "3k_ytr_template_generic_water_villager_legendary_m_hero": [
+      "3k_main_faction_yellow_turban_generic"
+    ],
+    "3k_ytr_template_generic_wood_minister_normal_m_hero": [
+      "3k_main_faction_yellow_turban_generic"
+    ],
+    "3k_ytr_template_historical_gong_du_hero_wood": [
+      "3k_main_faction_yellow_turban_anding"
+    ],
+    "3k_ytr_template_historical_guan_hai_hero_wood": [
+      "3k_main_faction_yellow_turban_taishan"
+    ],
+    "3k_ytr_template_historical_guo_da_hero_metal": [
+      "3k_main_faction_yellow_turban_rebels"
+    ],
+    "3k_ytr_template_historical_han_xian_hero_water": [
+      "3k_main_faction_yellow_turban_generic"
+    ],
+    "3k_ytr_template_historical_he_man_hero_metal": [
+      "3k_main_faction_yellow_turban_rebels"
+    ],
+    "3k_ytr_template_historical_he_yi_hero_water": [
+      "3k_main_faction_yellow_turban_rebels"
+    ],
+    "3k_ytr_template_historical_huang_shao_hero_metal": [
+      "3k_main_faction_yellow_turban_taishan"
+    ],
+    "3k_ytr_template_historical_liao_hua_hero_wood": [
+      "3k_main_faction_yellow_turban_generic"
+    ],
+    "3k_ytr_template_historical_liu_pi_hero_water": [
+      "3k_main_faction_yellow_turban_generic"
+    ],
+    "3k_ytr_template_historical_pei_yuanshao_hero_wood": [
+      "3k_main_faction_yellow_turban_taishan"
+    ],
+    "3k_ytr_template_historical_wang_du_hero_water": [
+      "3k_main_faction_yellow_turban_generic"
+    ],
+    "3k_ytr_template_historical_wang_rao_hero_metal": [
+      "3k_main_faction_yellow_turban_generic"
+    ],
+    "3k_ytr_template_historical_xu_he_hero_metal": [
+      "3k_main_faction_yellow_turban_anding"
+    ],
+    "3k_ytr_template_historical_zhang_kai_hero_wood": [
+      "3k_main_faction_yellow_turban_anding"
+    ],
+    "3k_ytr_template_historical_zhao_bo_hero_wood": [
+      "3k_main_faction_yellow_turban_generic"
+    ]
+  }
+}

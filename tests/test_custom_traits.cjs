@@ -1,0 +1,43 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const c = vm.createContext({compactObject:x=>x});
+vm.runInContext(fs.readFileSync('web/app-form-helpers.js','utf8'),c);
+vm.runInContext(fs.readFileSync('web/app-recipe.js','utf8'),c);
+test('custom traits merge with selected traits without removing existing traits',()=>{
+  const fields=c.ceoSetRecipeFields({customTraits:[{key:'hby_custom_trait_test'}]});
+  assert.deepEqual(Array.from(fields.traitCeoKeys),['hby_custom_trait_test']);
+  assert.deepEqual(Array.from(fields.removableTraitCeoKeys),[]);
+  const combined=c.ceoSetRecipeFields({customTraits:[{key:'hby_custom_trait_test'}],traitSet:{addCeos:['loyal'],removeCeos:['cruel']}});
+  assert.deepEqual(Array.from(combined.traitCeoKeys),['loyal','hby_custom_trait_test']);
+  assert.deepEqual(Array.from(combined.removableTraitCeoKeys),['cruel']);
+});
+test('queue restoration keeps complete independent custom trait definitions',()=>{
+  const d=vm.createContext({localStorage:{getItem:()=>null},document:{getElementById:()=>({addEventListener(){}}),querySelectorAll:()=>[]},console});
+  vm.runInContext(fs.readFileSync('web/app-custom-traits.js','utf8').replace(/renderCustomTraits\(\);\s*$/,''),d);
+  vm.runInContext('renderCustomTraits = () => {};',d);
+  const traits=[{key:'hby_custom_trait_test',name:'충신',effects:[{effectKey:'test',scopeKey:'own',value:12}]}];
+  d.restoreCustomTraits('edit',traits);
+  traits[0].name='changed';
+  const restored=d.customTraitSelection('edit');
+  assert.equal(restored[0].name,'충신');
+  restored[0].effects[0].value=999;
+  assert.equal(d.customTraitSelection('edit')[0].effects[0].value,12);
+});
+test('requested preset targets only Hwayeong and does not undo later deselection',()=>{
+  const saved=new Map();
+  const queue=[{kind:'clone_character',payload:{workNumber:14,workSlug:'ironic_template_historical_yalu_hero_fire_14',newName:'화령'}},{kind:'clone_character',payload:{workNumber:15,workSlug:'other',newName:'다른 장수'}}];
+  const d=vm.createContext({state:{queue},structuredClone,localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},document:{getElementById:()=>({addEventListener(){}}),querySelectorAll:()=>[]},console,persistWorkQueue:()=>true});
+  vm.runInContext(fs.readFileSync('web/app-queue.js','utf8'),d);
+  vm.runInContext(fs.readFileSync('web/app-custom-trait-presets.js','utf8'),d);
+  vm.runInContext(fs.readFileSync('web/app-custom-traits.js','utf8').replace(/renderCustomTraits\(\);\s*$/,''),d);
+  vm.runInContext('renderCustomTraits = () => {};',d);
+  d.importCustomTraitPresets();
+  assert.equal(queue[0].payload.customTraits[0].name,'고국천왕');
+  assert.equal(queue[0].payload.customTraits[0].effects.length,12);
+  assert.equal(queue[1].payload.customTraits,undefined);
+  queue[0].payload.customTraits=[];
+  d.importCustomTraitPresets();
+  assert.equal(queue[0].payload.customTraits.length,0);
+});

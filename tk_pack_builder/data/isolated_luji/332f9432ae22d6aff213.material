@@ -1,0 +1,52 @@
+<material>
+  <name>diaochan_head_weighted4_alpha_off.xml</name>
+  <shader>shaders/weighted4_character_alpha.xml.shader</shader>
+  <sort_override>255</sort_override>
+  <textures>
+    <texture>
+      <slot version="2">s_xml_base_colour</slot>
+      <source>variantmeshes/hby_isolated_luji_v1/e4222b9009b1a38671f0.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_dirt_map</slot>
+      <source>commontextures/default_black.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_mask</slot>
+      <source>commontextures/default_black.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_normal</slot>
+      <source>variantmeshes/hby_isolated_luji_v1/620fbe67fb719471a481.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_surface_map</slot>
+      <source>variantmeshes/hby_isolated_luji_v1/4919e06fbdafbabf4090.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_dither</slot>
+      <source>commontextures/dither.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_dither</slot>
+      <source>commontextures/dither.dds</source>
+    </texture>
+  </textures>
+  <params>
+    <param>
+      <name>dirt_colour</name>
+      <type>float3</type>
+      <value>15.300000190734863,10.199999809265137,2.549999952316284</value>
+    </param>
+    <param>
+      <name>dirt_metalness</name>
+      <type>float</type>
+      <value>0.4</value>
+    </param>
+    <param>
+      <name>dirt_roughness</name>
+      <type>float</type>
+      <value>0.95</value>
+    </param>
+  </params>
+</material>

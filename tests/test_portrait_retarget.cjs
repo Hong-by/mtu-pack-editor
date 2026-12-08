@@ -17,6 +17,15 @@ function donor() {
     {path:`${root}/stills/bobbleheads/armour_overlay.png`,sourcePath:'source'},
   ]};
 }
+
+test('career variant before portrait cannot replace the DB card token', () => {
+  const c=context(), a=c.customImageAssetsFromAppearance(donor(),'new_face');
+  a.unshift({targetPath:'ui/characters/new_face/stills/unitcards/3k_main_ceo_career_historical_xiahou_dun_blinded.png'});
+  const keys=c.artImageKeysFromTargetAssets(a,'new_face','new_face');
+  assert.equal(keys.card,'new_face');
+  assert(a.some(x=>x.targetPath===`ui/characters/new_face/stills/unitcards/faces/${keys.card}.png`));
+  assert(a.some(x=>x.targetPath.includes(`/composites/faces/${keys.card}/`)));
+});
 test('folder and card mismatch retargets all ten stills and supplies generic faces', () => {
   const a=context().customImageAssetsFromAppearance(donor(),'new_face');
   for (const kind of ['bobbleheads','halfbody_large','halfbody_small','mini','unitcards']) {

@@ -104,7 +104,7 @@ function skillSetCloneFromPayload(recipe, snapshot, ownerKey, index, options = {
 
 function ceoSetRecipeFields(payload) {
   const fields = {};
-  const characterAddCeos = uniqueCeoKeys(payload?.traitSet?.addCeos || []);
+  const characterAddCeos = uniqueCeoKeys([...(payload?.traitSet?.addCeos || []), ...(payload?.customTraits || []).filter(t => t.kind !== 'title').map(t => t.key)]);
   if (characterAddCeos.length) {
     fields.traitSetKey = payload.traitSet?.setKey;
     fields.traitCeoKeys = characterAddCeos;
@@ -273,11 +273,13 @@ function titleInitialCeoKeyFromValue(value) {
   return titleInitialCeoKeyFromCareerCeoKey(titleCareerCeoKeyFromValue(key));
 }
 
-function titleCeoRecipeFields(titleSource, currentTitleSource = null) {
+function titleCeoRecipeFields(titleSource, currentTitleSource = null, explicitForClone = false) {
   const titleCeoKey = titleCeoKeyFromChoice(titleSource);
   if (!titleCeoKey) return {};
   const currentTitleCeoKey = titleCeoKeyFromChoice(currentTitleSource);
-  if (currentTitleCeoKey && currentTitleCeoKey === titleCeoKey) return {};
+  // Clones may use generic initial CEOs for model compatibility. Their
+  // selected title must be granted even when it matches the source hero.
+  if (!explicitForClone && currentTitleCeoKey && currentTitleCeoKey === titleCeoKey) return {};
   return compactObject({
     titleCeoKey,
     removableTitleCeoKeys: currentTitleCeoKey && currentTitleCeoKey !== titleCeoKey
@@ -325,9 +327,15 @@ function recipeFromQueue() {
     skillSetClones: [],
     attributeSetClones: [],
     ageRangeClones: [],
+    customTraits: [],
   };
 
   state.queue.forEach((item, index) => {
+    for (const trait of (item.payload?.customTraits || [])) {
+      const prior = recipe.customTraits.find(t => t.key === trait.key);
+      if (prior && JSON.stringify(prior) !== JSON.stringify(trait)) throw new Error(`커스텀 특성 '${trait.name}'의 설정이 작업마다 다릅니다. 같은 특성을 다시 선택해 주세요.`);
+      if (!prior) recipe.customTraits.push(trait);
+    }
     const before = recipeSliceCursor(recipe);
     if (item.kind === 'patch_character') {
       const payload = item.payload;
@@ -336,7 +344,10 @@ function recipeFromQueue() {
       const targetCharacter = characters().find((candidate) => realTemplateKey(candidate) === payload.targetKey || candidate.key === payload.targetKey);
       const imageSet = appearanceByKey(payload.imageSetKey);
       const hasAppearanceOverride = Boolean(imageSet);
-      const patchArtSetId = '';
+      const modelSource = payload.modelSourceKey ? characters().find(candidate => candidate.key === payload.modelSourceKey) : null;
+      if (payload.modelSourceKey && !modelSource) throw new Error('성별·모델 기준 장수가 현재 구성에 없습니다. 작업의 기준 장수를 다시 선택하세요.');
+      const modelGender = modelSource ? templateGenderOverridesFromAppearance(appearanceFromCharacter(modelSource), modelSource.templateRow) : {};
+      const patchArtSetId = modelSource ? `hby_model_${workSlug}_${itemNumber}` : '';
       const attribute = resolveAttributeChoice(payload.attributeSetSourceKey);
       const titleSource = resolveTitleChoice(payload.titleSourceKey);
       const skillSource = characters().find((candidate) => candidate.key === payload.skillSourceKey)
@@ -355,7 +366,7 @@ function recipeFromQueue() {
         ? patchImageAssetsFromAppearance(imageSet, appearanceFromCharacter(targetCharacter), targetImageToken, targetCardToken)
         : [];
       const patchImageArtKeys = imageSet
-        ? artImageKeysFromTargetAssets(patchImageAssets, targetImageToken)
+        ? artImageKeysFromTargetAssets(patchImageAssets, targetImageToken, targetCardToken)
         : {};
       const patchImageArtOverrides = imageSet
         ? compactObject({
@@ -401,10 +412,18 @@ function recipeFromQueue() {
           skill_set_override: patchSkillSetOverride,
         });
       }
+      if (modelSource) {
+        for (const mode of ['historical', 'romance']) {
+          const initialCeos = detailsByMode(modelSource)[mode]?.initialCeos;
+          if (!modelSource.artSet || !initialCeos || !Object.hasOwn(modelGender, 'is_male')) throw new Error('선택한 모델의 성별·초기 장비 데이터가 부족합니다. 다른 기준 장수를 선택하세요.');
+          detailOverrides[mode] = {...detailOverrides[mode], initial_ceos: initialCeos};
+        }
+      }
       recipe.characterPatches.push({
+        artSetSourceId: modelSource?.artSet,
         templateKey: payload.targetKey,
-        displayName: payload.displayName,
         templateOverrides: compactObject({
+          ...modelGender,
           weight: payload.spawn?.weight,
           spawn_age_range: payload.spawn?.ageRange,
           min_spawn_round: payload.spawn?.minRound,
@@ -413,10 +432,10 @@ function recipeFromQueue() {
           art_set_override: patchArtSetId || undefined,
         }),
         imageAssets: patchImageAssets,
-        artSetOverrides: {},
+        artSetOverrides: modelSource ? {is_male: modelGender.is_male} : {},
         artOverrides: hasAppearanceOverride ? patchImageArtOverrides : {},
         detailOverrides,
-        ...titleCeoRecipeFields(titleSource, targetCharacter),
+        ...titleCeoRecipeFields(payload.customTraits?.find(t => t.kind === 'title') ? {titleCeoKey:payload.customTraits.find(t => t.kind === 'title').key} : titleSource, modelSource || targetCharacter),
         ...ceoSetRecipeFields(payload),
       });
     }
@@ -574,9 +593,10 @@ function recipeFromQueue() {
         dedicatedArmour: payload.dedicatedArmour || null,
         spawnEvent: spawnPlan.event,
         displayName: payload.newName,
+        nameCulture: payload.nameCulture || 'source',
         imageAssets: customImageAssets,
         artOverrides: customImageArtOverrides,
-        ...titleCeoRecipeFields(titleSource, base),
+        ...titleCeoRecipeFields(payload.customTraits?.find(t => t.kind === 'title') ? {titleCeoKey:payload.customTraits.find(t => t.kind === 'title').key} : titleSource, base, true),
         ...ceoSetRecipeFields(payload),
         templateOverrides: compactObject({
           forename: baseTemplate.forename,

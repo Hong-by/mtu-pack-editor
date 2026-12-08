@@ -181,6 +181,12 @@ bind('editTraitSet', 'change', () => syncCeoSetSummary('edit', 'trait', 'editTra
 bind('sourceTraitSet', 'change', () => syncCeoSetSummary('source', 'trait', 'sourceTraitSet'));
 bind('editAttributeSet', 'change', () => syncAttributeSummary('edit', 'editAttributeSet'));
 bind('sourceAttributeSet', 'change', () => syncAttributeSummary('source', 'sourceAttributeSet'));
+bind('editModelSource', 'change', () => {
+  const donor = characters().find(item => item.key === $('editModelSource').value) || selectedCharacter();
+  restoreQueueSelect('editUnitProfile', donor.key);
+  syncUnitSummary('edit', 'editUnitProfile');
+  syncModelLockSummaries(selectedCharacter(), characters().find(item => item.key === $('sourceBase')?.value));
+});
 bind('editUnitProfile', 'change', () => syncUnitSummary('edit', 'editUnitProfile'));
 bind('sourceUnitProfile', 'change', () => syncUnitSummary('source', 'sourceUnitProfile'));
 bind('sourceBase', 'change', () => {
@@ -319,6 +325,43 @@ document.addEventListener('click', (event) => {
     renderValidation();
   }
 });
+let draggedSkillNode = null;
+document.addEventListener('dragstart', (event) => {
+  const node = event.target.closest('[data-skill-node]');
+  if (!node || !SKILL_TREE_EDITING_ENABLED) return;
+  draggedSkillNode = {prefix: node.dataset.skillPrefix, key: node.dataset.skillNode, set: node.dataset.skillSet};
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('text/plain', node.dataset.skillNode);
+  node.classList.add('skill-dragging');
+});
+document.addEventListener('dragover', (event) => {
+  const node = event.target.closest('[data-skill-node]');
+  if (!node || !draggedSkillNode || node.dataset.skillPrefix !== draggedSkillNode.prefix || node.dataset.skillSet !== draggedSkillNode.set) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+  node.classList.add('skill-drop-target');
+});
+document.addEventListener('dragleave', (event) => {
+  const node = event.target.closest('[data-skill-node]');
+  if (node && !node.contains(event.relatedTarget)) node.classList.remove('skill-drop-target');
+});
+function clearSkillDrag() {
+  draggedSkillNode = null;
+  document.querySelectorAll('.skill-dragging, .skill-drop-target').forEach(node => node.classList.remove('skill-dragging', 'skill-drop-target'));
+}
+document.addEventListener('dragend', clearSkillDrag);
+document.addEventListener('drop', (event) => {
+  const node = event.target.closest('[data-skill-node]');
+  const drag = draggedSkillNode;
+  clearSkillDrag();
+  if (!node || !drag || node.dataset.skillPrefix !== drag.prefix || node.dataset.skillSet !== drag.set) return;
+  event.preventDefault();
+  if (swapSkillNodes(drag.prefix, drag.key, node.dataset.skillNode, drag.set)) {
+    renderSkillTreeEditor(drag.prefix);
+    renderValidation();
+  }
+});
+
 document.addEventListener('input', (event) => {
   if (!SKILL_TREE_EDITING_ENABLED && event.target.closest('[data-skill-search]')) {
     event.preventDefault();
@@ -396,6 +439,8 @@ function showBootstrapError(error) {
 
 function bootstrapApp() {
   try {
+    importCustomTraitPresets();
+    normalizeOutputPackPath();
     setWorkView('queue');
     renderQueue();
     renderValidation();

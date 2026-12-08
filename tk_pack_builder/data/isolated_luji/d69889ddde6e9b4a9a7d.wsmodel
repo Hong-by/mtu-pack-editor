@@ -1,0 +1,17 @@
+<model version="1">
+  <geometry>variantmeshes/hby_isolated_luji_v1/d3eee58cf058e5842a84.rigid_model_v2</geometry>
+  <materials>
+    <material part_index="0" lod_index="0">variantmeshes/hby_isolated_luji_v1/e2e3870b7c9643f282e9.material</material>
+    <material part_index="0" lod_index="1">variantmeshes/hby_isolated_luji_v1/e2e3870b7c9643f282e9.material</material>
+    <material part_index="0" lod_index="2">variantmeshes/hby_isolated_luji_v1/92374cac0633bc471fb5.material</material>
+    <material part_index="0" lod_index="3">variantmeshes/hby_isolated_luji_v1/92374cac0633bc471fb5.material</material>
+    <material part_index="1" lod_index="0">variantmeshes/hby_isolated_luji_v1/e73cbf1e6c5c2b4f51c9.material</material>
+    <material part_index="1" lod_index="1">variantmeshes/hby_isolated_luji_v1/e73cbf1e6c5c2b4f51c9.material</material>
+    <material part_index="1" lod_index="2">variantmeshes/hby_isolated_luji_v1/9672fa726b17bcaaacc0.material</material>
+    <material part_index="1" lod_index="3">variantmeshes/hby_isolated_luji_v1/9672fa726b17bcaaacc0.material</material>
+    <material part_index="2" lod_index="0">variantmeshes/hby_isolated_luji_v1/02eb9debb9fcc8e8e420.material</material>
+    <material part_index="2" lod_index="1">variantmeshes/hby_isolated_luji_v1/02eb9debb9fcc8e8e420.material</material>
+    <material part_index="2" lod_index="2">variantmeshes/hby_isolated_luji_v1/8dc68e9c3834b92fe9ca.material</material>
+    <material part_index="2" lod_index="3">variantmeshes/hby_isolated_luji_v1/8dc68e9c3834b92fe9ca.material</material>
+  </materials>
+</model>

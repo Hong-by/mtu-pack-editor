@@ -110,6 +110,7 @@ class CharacterClone:
     removable_equipment_ceo_keys: tuple[str, ...] = field(default_factory=tuple)
     default_equipment_ceo_keys: tuple[str, ...] = field(default_factory=tuple)
     dedicated_armour: DedicatedArmourAssignment | None = None
+    name_culture: str | None = None
 
 
 @dataclass(frozen=True)
@@ -130,6 +131,7 @@ class CharacterPatch:
     equipment_ceo_keys: tuple[str, ...] = field(default_factory=tuple)
     removable_equipment_ceo_keys: tuple[str, ...] = field(default_factory=tuple)
     default_equipment_ceo_keys: tuple[str, ...] = field(default_factory=tuple)
+    art_set_source_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -240,6 +242,7 @@ def recipe_from_dict(data: dict[str, Any]) -> Recipe:
             age_range_overrides=item.get("ageRangeOverrides", {}),
             spawn_event=item.get("spawnEvent"),
             display_name=item.get("displayName") or item.get("newName"),
+            name_culture=_name_culture(item.get("nameCulture")),
             image_assets=item.get("imageAssets") or [],
             title_ceo_key=item.get("titleCeoKey"),
             removable_title_ceo_keys=_string_tuple(item.get("removableTitleCeoKeys")),
@@ -256,6 +259,7 @@ def recipe_from_dict(data: dict[str, Any]) -> Recipe:
     ]
     character_patches = [
         CharacterPatch(
+            art_set_source_id=item.get("artSetSourceId"),
             template_key=item["templateKey"],
             template_overrides=item.get("templateOverrides", {}),
             detail_overrides=item.get("detailOverrides", {}),
@@ -486,3 +490,11 @@ def _derived_age_range_key(source_key: str, overrides: dict[str, Any]) -> str:
     suffix = zlib.crc32(seed) & 0xffffffff
     slug = re.sub(r"[^a-zA-Z0-9_]+", "_", source_key).strip("_").lower()
     return f"hby_age_{slug}_{suffix:08x}"[:120]
+
+
+def _name_culture(value: Any) -> str | None:
+    if value in (None, "", "source"):
+        return None
+    if value not in ("han", "korea"):
+        raise ValueError(f"지원하지 않는 이름 문화권: {value}")
+    return value

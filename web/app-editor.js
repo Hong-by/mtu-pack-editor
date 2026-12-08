@@ -14,6 +14,7 @@ function fillForms(character) {
   $('createMinRound').value = 0;
   $('createMaxRound').value = 999;
 
+  setupEditLazySelects(character);
   const selectableCharacters = selectableFormCharacters();
   const selectedBase = character;
   const baseCandidates = [selectedBase].filter(Boolean);
@@ -89,6 +90,7 @@ function fillForms(character) {
   setSelectValue('editSubtype', elementMeta(character.element).subtype);
   setSelectValue('createSubtype', elementMeta(selectedBase.element || character.element).subtype);
   $('createName').value = `${selectedBase.name || character.name} 파생`;
+  $('createNameCulture').value = 'source';
   renderAllTitleFilterButtons();
   renderTitleSummary('edit', resolveTitleChoice($('editTitle').value) || character);
   renderTitleSummary('source', resolveTitleChoice($('sourceTitle').value) || selectedBase);
@@ -174,6 +176,8 @@ function equipmentSetOption(set) {
 }
 
 function setupEditLazySelects(character) {
+  if (typeof restoreCustomTraits === 'function') restoreCustomTraits('edit', []);
+  setLazySelect('editModelSource', () => [option('', '원본 성별·모델 유지'), ...characters().filter(item => item.artSet && item.templateRow && detailsByMode(item).romance?.initialCeos).map(baseSelectOption)], option('', '원본 성별·모델 유지'));
   setLazySelect('editImageSet', () => selectableImageAppearances().map(appearanceOption), imageSelectOptionForCharacter(character));
   setLazySelect('editSkill', () => selectableFormCharacters().map(skillSelectOption), skillSelectOption(character));
   setLazySelect('editTitle', () => titleChoicesForPrefix('edit', character).map((item) => option(titleChoiceValue(item), titleOptionLabel(item), titleSearchText(item))), titleSelectOptionForCharacter(character));
@@ -185,6 +189,7 @@ function setupEditLazySelects(character) {
 }
 
 function setupCreateLazySelects(character) {
+  if (typeof restoreCustomTraits === 'function') restoreCustomTraits('source', []);
   setLazySelect('sourceBase', () => selectableFormCharacters().map(baseSelectOption), baseSelectOption(character));
   setLazySelect('sourceImageSet', () => selectableImageAppearances().map(appearanceOption), imageSelectOptionForCharacter(character));
   setLazySelect('sourceSkill', () => selectableFormCharacters().map(skillSelectOption), skillSelectOption(character));
@@ -239,6 +244,7 @@ function prepareCreateWorkflowForms(character, { deferSummaries = false } = {}) 
   $('createAgeRange').value = '';
   $('createAgeRange').placeholder = character.birthYear ? `기본 ${character.birthYear}` : '출생년도';
   $('createName').value = `${character.name} 파생`;
+  $('createNameCulture').value = 'source';
   setupCreateLazySelects(character);
   fillSelect('sourceSpawnEvent', SPAWN_EVENTS.map((item) => option(item.key, `${item.name} · ${item.note}`)));
   fillSelect('createSubtype', createSubtypeOptions(createGender));
@@ -443,7 +449,12 @@ function modelLockSummaryMarkup(character, prefix) {
 }
 
 function syncModelLockSummaries(editCharacter, createBase) {
-  if ($('editModelLockSummary')) $('editModelLockSummary').innerHTML = modelLockSummaryMarkup(editCharacter, '기존 장수');
+  if ($('editModelLockSummary')) {
+    const donor = characters().find(item => item.key === $('editModelSource')?.value);
+    $('editModelLockSummary').innerHTML = donor
+      ? `<strong>새 캠페인 모델: ${escapeHtml(donor.name)} · ${escapeHtml(genderLabel(characterGenderKey(donor)))}</strong><p>선택한 기준 장수의 모델과 초기 장비를 사용합니다.</p>`
+      : modelLockSummaryMarkup(editCharacter, '기존 장수');
+  }
   if ($('sourceModelLockSummary')) $('sourceModelLockSummary').innerHTML = modelLockSummaryMarkup(createBase, '신규 기준 장수');
 }
 

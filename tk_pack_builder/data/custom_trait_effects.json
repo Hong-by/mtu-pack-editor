@@ -1,0 +1,3600 @@
+[
+  {
+    "id": "3k_main_effect_diplomacy_trade_agreement_capacity|character_to_faction_unseen",
+    "effectKey": "3k_main_effect_diplomacy_trade_agreement_capacity",
+    "scopeKey": "character_to_faction_unseen",
+    "name": "가능한 교역 협정",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_diplomacy_trade_agreement_capacity|character_minister_to_faction",
+    "effectKey": "3k_main_effect_diplomacy_trade_agreement_capacity",
+    "scopeKey": "character_minister_to_faction",
+    "name": "가능한 교역 협정",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_politics_assignment_limit|character_minister_to_faction",
+    "effectKey": "3k_main_effect_politics_assignment_limit",
+    "scopeKey": "character_minister_to_faction",
+    "name": "가능한 파견 임무",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_economy_character_wealth_faction_background_income_mod|character_to_faction",
+    "effectKey": "3k_main_effect_economy_character_wealth_faction_background_income_mod",
+    "scopeKey": "character_to_faction",
+    "name": "가문 영지의 수입",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_character_wealth_faction_background_income_mod|character_minister_to_faction",
+    "effectKey": "3k_main_effect_economy_character_wealth_faction_background_income_mod",
+    "scopeKey": "character_minister_to_faction",
+    "name": "가문 영지의 수입",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_background_income_rich|dummy_scope_if_faction_leader",
+    "effectKey": "3k_main_effect_background_income_rich",
+    "scopeKey": "dummy_scope_if_faction_leader",
+    "name": "가문 영지의 수입",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_defence_against_action_cover_cost_bonus_family_member|character_minister_to_faction",
+    "effectKey": "3k_main_effect_undercover_character_defence_against_action_cover_cost_bonus_family_member",
+    "scopeKey": "character_minister_to_faction",
+    "name": "가문의 일원인 적 첩자의 첩보 비용",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_defence_against_action_network_cost_bonus_family_member|character_minister_to_faction",
+    "effectKey": "3k_main_effect_undercover_character_defence_against_action_network_cost_bonus_family_member",
+    "scopeKey": "character_minister_to_faction",
+    "name": "가문의 일원인 적 첩자의 첩보망 비용",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_progression_limit_army|character_to_faction",
+    "effectKey": "3k_main_effect_progression_limit_army",
+    "scopeKey": "character_to_faction",
+    "name": "가용 군대",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_progression_limit_army|character_minister_to_faction",
+    "effectKey": "3k_main_effect_progression_limit_army",
+    "scopeKey": "character_minister_to_faction",
+    "name": "가용 군대",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_armour|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_character_stat_mod_armour",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "갑옷",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_armour_mod|character_to_character_own",
+    "effectKey": "3k_main_effect_unit_stats_armour_mod",
+    "scopeKey": "character_to_character_own",
+    "name": "갑옷",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_armour|character_to_character_own",
+    "effectKey": "3k_main_effect_character_stat_mod_armour",
+    "scopeKey": "character_to_character_own",
+    "name": "갑옷",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_recruitment_upkeep_cost_qiang|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_army_campaign_recruitment_upkeep_cost_qiang",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "강족 부대 모집 및 유지비",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_unit_upkeep_qiang_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_unit_upkeep_qiang_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "강족 부대 유지비",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_building_upkeep|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_province_building_upkeep",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "건물 유지비",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_building_upkeep|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_province_building_upkeep",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "건물 유지비",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_province_building_conversion_time|character_to_region_enemy_provincewide",
+    "effectKey": "3k_main_effect_province_building_conversion_time",
+    "scopeKey": "character_to_region_enemy_provincewide",
+    "name": "건물 전환 시간",
+    "scope": "(현지 군)"
+  },
+  {
+    "id": "3k_main_effect_province_building_construction_cost_mod|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_province_building_construction_cost_mod",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "건설 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_building_construction_cost_mod|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_province_building_construction_cost_mod",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "건설 비용",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_province_building_construction_cost_mod_wood|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_province_building_construction_cost_mod_wood",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "건설 비용 (농업)",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_province_building_construction_cost_mod_resources|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_province_building_construction_cost_mod_resources",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "건설 비용 (자원 정착지)",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_building_construction_time_mod|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_province_building_construction_time_mod",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "건설 시간",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_building_construction_time_mod|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_province_building_construction_time_mod",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "건설 시간",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_province_building_construction_time_mod|character_to_region_own",
+    "effectKey": "3k_main_effect_province_building_construction_time_mod",
+    "scopeKey": "character_to_region_own",
+    "name": "건설 시간",
+    "scope": "(현지 지역)"
+  },
+  {
+    "id": "3k_main_effect_province_building_construction_time_mod_wood|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_province_building_construction_time_mod_wood",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "건설 시간 (농업)",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_character_attribute_resolve_mod|character_to_character_own",
+    "effectKey": "3k_main_effect_character_attribute_resolve_mod",
+    "scopeKey": "character_to_character_own",
+    "name": "결의",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_unit_experience|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_skill_unit_experience",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "계절마다 부대에 추가 경험치",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_skill_unit_experience|character_to_force_own",
+    "effectKey": "3k_main_skill_unit_experience",
+    "scopeKey": "character_to_force_own",
+    "name": "계절마다 부대에 추가 경험치",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_effect_force_army_all_damage_and_all_ap_damage_when_attacking|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_force_army_all_damage_and_all_ap_damage_when_attacking",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "공격을 할 때 모든 병력의 모든 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_own_forces_when_attacking|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_morale_own_forces_when_attacking",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "공격할 때 사기",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_own_forces_when_attacking|character_to_character_own_retinue",
+    "effectKey": "3k_main_effect_unit_stats_morale_own_forces_when_attacking",
+    "scopeKey": "character_to_character_own_retinue",
+    "name": "공격할 때 사기",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_own_forces_when_attacking|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_unit_stats_morale_own_forces_when_attacking",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "공격할 때 사기",
+    "scope": "(통솔할 때)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_own_forces_when_attacking|character_to_character_own",
+    "effectKey": "3k_main_effect_unit_stats_morale_own_forces_when_attacking",
+    "scopeKey": "character_to_character_own",
+    "name": "공격할 때 사기",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_province_public_order_from_characters|character_to_province_own_factionwide",
+    "effectKey": "3k_main_effect_province_public_order_from_characters",
+    "scopeKey": "character_to_province_own_factionwide",
+    "name": "공공 질서",
+    "scope": "(모든 군)"
+  },
+  {
+    "id": "3k_main_effect_province_public_order_faction|character_to_province_own_factionwide",
+    "effectKey": "3k_main_effect_province_public_order_faction",
+    "scopeKey": "character_to_province_own_factionwide",
+    "name": "공공 질서",
+    "scope": "(모든 군)"
+  },
+  {
+    "id": "3k_main_effect_province_public_order_from_characters_minister|character_minister_to_province_factionwide",
+    "effectKey": "3k_main_effect_province_public_order_from_characters_minister",
+    "scopeKey": "character_minister_to_province_factionwide",
+    "name": "공공 질서",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_public_order_base|character_minister_to_province_factionwide",
+    "effectKey": "3k_main_effect_province_public_order_base",
+    "scopeKey": "character_minister_to_province_factionwide",
+    "name": "공공 질서",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_public_order_from_characters|force_to_province_enemy",
+    "effectKey": "3k_main_effect_province_public_order_from_characters",
+    "scopeKey": "force_to_province_enemy",
+    "name": "공공 질서",
+    "scope": "(적 군)"
+  },
+  {
+    "id": "3k_main_effect_province_public_order_from_characters|character_to_province_own_when_governor",
+    "effectKey": "3k_main_effect_province_public_order_from_characters",
+    "scopeKey": "character_to_province_own_when_governor",
+    "name": "공공 질서",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_province_public_order_from_administrators|character_to_province_own_when_governor",
+    "effectKey": "3k_main_effect_province_public_order_from_administrators",
+    "scopeKey": "character_to_province_own_when_governor",
+    "name": "공공 질서",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_province_public_order_from_characters|character_to_province_own",
+    "effectKey": "3k_main_effect_province_public_order_from_characters",
+    "scopeKey": "character_to_province_own",
+    "name": "공공 질서",
+    "scope": "(현지 군)"
+  },
+  {
+    "id": "3k_main_effect_province_public_order_base|character_to_province_own",
+    "effectKey": "3k_main_effect_province_public_order_base",
+    "scopeKey": "character_to_province_own",
+    "name": "공공 질서",
+    "scope": "(현지 군)"
+  },
+  {
+    "id": "3k_main_effect_force_siege_escalation_effectiveness_increase|character_to_force_own",
+    "effectKey": "3k_main_effect_force_siege_escalation_effectiveness_increase",
+    "scopeKey": "character_to_force_own",
+    "name": "공성전이 진행되는 동안 성벽과 정착지의 피해 정도를 늘입니다.",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_force_siege_escalation_effectiveness_increase|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_force_siege_escalation_effectiveness_increase",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "공성전이 진행되는 동안 성벽과 정착지의 피해 정도를 늘입니다.",
+    "scope": "(통솔 장수일 때)"
+  },
+  {
+    "id": "3k_main_effect_economy_trade_power|character_to_faction_unseen",
+    "effectKey": "3k_main_effect_economy_trade_power",
+    "scopeKey": "character_to_faction_unseen",
+    "name": "교역 영향력",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_trade_power|character_minister_to_faction",
+    "effectKey": "3k_main_effect_economy_trade_power",
+    "scopeKey": "character_minister_to_faction",
+    "name": "교역 영향력",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_province_line_of_sight|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_province_line_of_sight",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "군 캠페인 시야",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_military_supplies_from_characters|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_force_military_supplies_from_characters",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "군량",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_military_supplies_from_characters|character_to_force_own",
+    "effectKey": "3k_main_effect_force_military_supplies_from_characters",
+    "scopeKey": "character_to_force_own",
+    "name": "군량",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_force_military_supplies_from_characters|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_force_military_supplies_from_characters",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "군량",
+    "scope": "(통솔할 때)"
+  },
+  {
+    "id": "3k_main_effect_force_military_supplies_from_characters|character_to_force_enemy_provincewide",
+    "effectKey": "3k_main_effect_force_military_supplies_from_characters",
+    "scopeKey": "character_to_force_enemy_provincewide",
+    "name": "군량",
+    "scope": "(현지 군에 있는 적군)"
+  },
+  {
+    "id": "3k_main_effect_force_military_supplies_own_territory_from_characters|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_force_military_supplies_own_territory_from_characters",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "군량 (아군 영토)",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_skill_morale|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_skill_morale",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "군병 사기",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_force_army_attrition_military_supplies|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_force_army_attrition_military_supplies",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "군사 보급품 부족으로 인한 병력 소모 피해",
+    "scope": "(통솔 장수일 때)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_ammunition_archers|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_ammunition_archers",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "궁수 화살",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_character_attribute_authority_mod|character_to_character_own",
+    "effectKey": "3k_main_effect_character_attribute_authority_mod",
+    "scopeKey": "character_to_character_own",
+    "name": "권위",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_recruitment_cost_polearm|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_army_campaign_recruitment_cost_polearm",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "극 보병 모집 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_ap_damage_melee|character_to_force_own",
+    "effectKey": "3k_main_effect_character_stat_mod_ap_damage_melee",
+    "scopeKey": "character_to_force_own",
+    "name": "근접 갑옷 관통 피해",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_ap_damage_melee|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_character_stat_mod_ap_damage_melee",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "근접 갑옷 관통 피해",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_ap_damage_melee|character_to_character_own",
+    "effectKey": "3k_main_effect_character_stat_mod_ap_damage_melee",
+    "scopeKey": "character_to_character_own",
+    "name": "근접 갑옷 관통 피해",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_attack_rate|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_skill_attack_rate",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "근접 공격 속도",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_skill_attack_rate|character_to_character_own",
+    "effectKey": "3k_main_skill_attack_rate",
+    "scopeKey": "character_to_character_own",
+    "name": "근접 공격 속도",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_armour_mod_earth_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_armour_mod_earth_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "근접 기병 갑옷",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_unit_upkeep_earth_units|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_unit_upkeep_earth_units",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "근접 기병 유지비",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_missile_block_mod_earth_units|character_to_force_own",
+    "effectKey": "3k_main_effect_unit_stats_missile_block_mod_earth_units",
+    "scopeKey": "character_to_force_own",
+    "name": "근접 기병에 원거리 방어 확률",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_missile_block_mod_earth_units|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_missile_block_mod_earth_units",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "근접 기병에 원거리 방어 확률",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_recruitment_cost_armour|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_army_campaign_recruitment_cost_armour",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "근접 보병 모집 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_damage_mod_metal_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_melee_damage_mod_metal_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "근접 보병의 근접 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_damage_mod_melee_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_melee_damage_mod_melee_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "근접 보병의 근접 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_defence_mod_metal_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_melee_defence_mod_metal_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "근접 보병의 근접 회피",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_defence_mod_metal_units|character_to_force_own",
+    "effectKey": "3k_main_effect_unit_stats_melee_defence_mod_metal_units",
+    "scopeKey": "character_to_force_own",
+    "name": "근접 보병의 근접 회피",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_defence_mod_metal_units|character_to_character_own_retinue",
+    "effectKey": "3k_main_effect_unit_stats_melee_defence_mod_metal_units",
+    "scopeKey": "character_to_character_own_retinue",
+    "name": "근접 보병의 근접 회피",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_defence_mod_metal_units|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_melee_defence_mod_metal_units",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "근접 보병의 근접 회피",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_force_army_melee_damage|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_force_army_melee_damage",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "근접 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_army_melee_damage|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_force_army_melee_damage",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "근접 피해",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_force_army_melee_damage|army_to_army_own",
+    "effectKey": "3k_main_effect_force_army_melee_damage",
+    "scopeKey": "army_to_army_own",
+    "name": "근접 피해",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_melee_damage|character_to_character_own",
+    "effectKey": "3k_main_effect_character_stat_mod_melee_damage",
+    "scopeKey": "character_to_character_own",
+    "name": "근접 피해",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_melee_defence|character_to_force_own",
+    "effectKey": "3k_main_effect_character_stat_mod_melee_defence",
+    "scopeKey": "character_to_force_own",
+    "name": "근접 회피",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_melee_defence|army_to_army_own",
+    "effectKey": "3k_main_effect_character_stat_mod_melee_defence",
+    "scopeKey": "army_to_army_own",
+    "name": "근접 회피",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_melee_defence|character_to_character_own",
+    "effectKey": "3k_main_effect_character_stat_mod_melee_defence",
+    "scopeKey": "character_to_character_own",
+    "name": "근접 회피",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_defence|character_to_character_own",
+    "effectKey": "3k_main_skill_defence",
+    "scopeKey": "character_to_character_own",
+    "name": "근접 회피",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_armour_mod_cavalry|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_armour_mod_cavalry",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "기병 갑옷",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_faction_trait_tigers_fury_sun_jian|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_faction_trait_tigers_fury_sun_jian",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "기병 돌격 부가 효과",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_faction_trait_cao_cao_horse_lord|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_faction_trait_cao_cao_horse_lord",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "기병 모집 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_recruitment_cost_cavalry|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_army_campaign_recruitment_cost_cavalry",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "기병 부대 모집 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_upkeep_cavalry|army_to_army_own",
+    "effectKey": "3k_main_effect_force_army_campaign_upkeep_cavalry",
+    "scopeKey": "army_to_army_own",
+    "name": "기병 부대 유지비",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_faction_trait_ma_teng_1_general_of_the_west|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_faction_trait_ma_teng_1_general_of_the_west",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "기병의 근접 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_ytr_effect_campaign_progression_yellow_turbans|character_to_faction_unseen",
+    "effectKey": "3k_ytr_effect_campaign_progression_yellow_turbans",
+    "scopeKey": "character_to_faction_unseen",
+    "name": "깨달음",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_dlc04_deployables_wooden_stakes_enable|character_minister_to_force_factionwide",
+    "effectKey": "3k_dlc04_deployables_wooden_stakes_enable",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "나무 말뚝 (전투용 설치물)",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_dlc04_deployables_wooden_stakes_enable|character_to_force_own",
+    "effectKey": "3k_dlc04_deployables_wooden_stakes_enable",
+    "scopeKey": "character_to_force_own",
+    "name": "나무 말뚝 (전투용 설치물)",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_recruitment_cost_crossbow|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_army_campaign_recruitment_cost_crossbow",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "노병 부대 모집 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_peasantry|character_to_region_own_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_peasantry",
+    "scopeKey": "character_to_region_own_factionwide",
+    "name": "농업 수입",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_peasantry|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_peasantry",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "농업 수입",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_peasantry|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_economy_gdp_mod_peasantry",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "농업 수입",
+    "scope": "(태수로 있는 군)"
+  },
+  {
+    "id": "3k_dlc06_skill_rending_strike|character_to_character_own",
+    "effectKey": "3k_dlc06_skill_rending_strike",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 가르기",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc07_skill_ability_familial_conflict|character_to_character_own",
+    "effectKey": "3k_dlc07_skill_ability_familial_conflict",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 가족 내 갈등",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_ability_qiao_sisters|character_to_character_own",
+    "effectKey": "3k_dlc05_ability_qiao_sisters",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 강동이교",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_ability_two_zhangs|character_to_character_own",
+    "effectKey": "3k_dlc05_ability_two_zhangs",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 강동이장",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc07_skill_ability_mighty_thrust|character_to_character_own",
+    "effectKey": "3k_dlc07_skill_ability_mighty_thrust",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 강력한 돌격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_wisdom_of_the_river|character_to_character_own",
+    "effectKey": "3k_main_skill_wisdom_of_the_river",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 강의 지혜",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_tenacity_of_steel|character_to_character_own",
+    "effectKey": "3k_main_skill_tenacity_of_steel",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 강철같은 집념",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_skill_fury|character_to_character_own",
+    "effectKey": "3k_dlc06_skill_fury",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 격노",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_inspiring_words|character_to_character_own",
+    "effectKey": "3k_main_skill_inspiring_words",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 격려",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_warning_shot|character_to_character_own",
+    "effectKey": "3k_main_skill_warning_shot",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 경고 사격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_ability_ancient_wisdom|character_to_character_own",
+    "effectKey": "3k_dlc06_ability_ancient_wisdom",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 고대의 지혜",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_blood_soaked_wrath|character_to_character_own",
+    "effectKey": "3k_main_skill_blood_soaked_wrath",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 공포의 통치",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_favourable_skies|character_to_character_own",
+    "effectKey": "3k_ytr_ability_favourable_skies",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 괜찮은 날씨",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_disorientate|character_to_character_own",
+    "effectKey": "3k_ytr_ability_disorientate",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 교란",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_stalwart_defender|character_to_character_own",
+    "effectKey": "3k_main_skill_stalwart_defender",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 굳센 방어자",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_condemn|character_to_character_own",
+    "effectKey": "3k_ytr_ability_condemn",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 규탄",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_whitewater|character_to_character_own",
+    "effectKey": "3k_main_skill_whitewater",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 급류",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_suprise_attack|character_to_character_own",
+    "effectKey": "3k_ytr_ability_suprise_attack",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 기습 공격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_ripples_of_perspective|character_to_character_own",
+    "effectKey": "3k_main_skill_ripples_of_perspective",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 꿰뚫어보는 눈",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_blood_rush|character_to_character_own",
+    "effectKey": "ep_dyn_ability_blood_rush",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 끓는 피",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_ability_endless_volley|character_to_character_own",
+    "effectKey": "3k_dlc06_ability_endless_volley",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 끝없는 사격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc07_skill_ability_impenetrable_redoubt|character_to_character_own",
+    "effectKey": "3k_dlc07_skill_ability_impenetrable_redoubt",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 난공불락의 보루",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_time_of_need|character_to_character_own",
+    "effectKey": "ep_dyn_ability_time_of_need",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 난세",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_swift_fingers|character_to_character_own",
+    "effectKey": "3k_main_skill_swift_fingers",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 날렵한 손길",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_skill_southern_wrath|character_to_character_own",
+    "effectKey": "3k_dlc06_skill_southern_wrath",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 남방의 분노",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_inner_fire|character_to_character_own",
+    "effectKey": "3k_ytr_ability_inner_fire",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 내면의 불꽃",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_internal_blaze|character_to_character_own",
+    "effectKey": "3k_main_skill_internal_blaze",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 내면의 열정",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_ability_expose|character_to_character_own",
+    "effectKey": "3k_dlc06_ability_expose",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 노출",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_skill_blow_for_blow|character_to_character_own",
+    "effectKey": "3k_dlc06_skill_blow_for_blow",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 눈에는 눈",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_tempered_deflection|character_to_character_own",
+    "effectKey": "3k_main_skill_tempered_deflection",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 능숙한 훼방",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_multishot|character_to_character_own",
+    "effectKey": "ep_dyn_ability_multishot",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 다중 사격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_ability_bold_command|character_to_character_own",
+    "effectKey": "3k_dlc06_ability_bold_command",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 대담한 명령",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_skill_into_the_breach|character_to_character_own",
+    "effectKey": "3k_dlc05_skill_into_the_breach",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 돌파",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_smouldering_fury|character_to_character_own",
+    "effectKey": "3k_main_skill_smouldering_fury",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 들끓는 분노",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_wildfire_raider|character_to_character_own",
+    "effectKey": "3k_main_skill_wildfire_raider",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 들불",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_one_with_the_land|character_to_character_own",
+    "effectKey": "3k_ytr_ability_one_with_the_land",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 땅과 함께 하는 자",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_unyeilding_earth|character_to_character_own",
+    "effectKey": "3k_main_skill_unyeilding_earth",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 땅의 부동심",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_earthen_rampart|character_to_character_own",
+    "effectKey": "3k_main_skill_earthen_rampart",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 땅의 성채",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_strength_of_the_land|character_to_character_own",
+    "effectKey": "3k_ytr_ability_strength_of_the_land",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 땅의 힘",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_skill_poison_volley|character_to_character_own",
+    "effectKey": "3k_dlc05_skill_poison_volley",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 맹독 사격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_venomous_shot|character_to_character_own",
+    "effectKey": "3k_main_skill_venomous_shot",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 맹독 사격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_poisioned_blade|character_to_character_own",
+    "effectKey": "3k_main_skill_poisioned_blade",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 맹독 칼날",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_ability_exemplar|character_to_character_own",
+    "effectKey": "3k_dlc05_ability_exemplar",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 모범",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_ability_reckless_strike|character_to_character_own",
+    "effectKey": "3k_dlc06_ability_reckless_strike",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 무모한 일격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_god_of_war|character_to_character_own",
+    "effectKey": "3k_main_skill_god_of_war",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 무신",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_way_of_the_wind|character_to_character_own",
+    "effectKey": "3k_main_skill_way_of_the_wind",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 바람의 길",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_skill_defiant_cry|character_to_character_own",
+    "effectKey": "3k_dlc06_skill_defiant_cry",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 반항적인 외침",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_skill_crippling_blow|character_to_character_own",
+    "effectKey": "3k_dlc06_skill_crippling_blow",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 발목 잡는 강타",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_ability_off_guard|character_to_character_own",
+    "effectKey": "3k_dlc06_ability_off_guard",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 방심",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_vengeance|character_to_character_own",
+    "effectKey": "3k_main_skill_vengeance",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 복수",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc07_skill_ability_rally_the_troops|character_to_character_own",
+    "effectKey": "3k_dlc07_skill_ability_rally_the_troops",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 부대 집결",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_ability_undying_vow|character_to_character_own",
+    "effectKey": "3k_dlc05_ability_undying_vow",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 불멸의 맹세",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_flames_of_the_phoenix|character_to_character_own",
+    "effectKey": "3k_main_skill_flames_of_the_phoenix",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 불사조의 불꽃",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_flaming_fury|character_to_character_own",
+    "effectKey": "ep_dyn_ability_flaming_fury",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 불타는 분노",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_ability_flying_daggers|character_to_character_own",
+    "effectKey": "3k_dlc06_ability_flying_daggers",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 비도",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_arrow_storm|character_to_character_own",
+    "effectKey": "ep_dyn_ability_arrow_storm",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 빗발치는 화살",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_ability_swift_steps|character_to_character_own",
+    "effectKey": "3k_dlc06_ability_swift_steps",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 빠른 발",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_one_with_the_people|character_to_character_own",
+    "effectKey": "3k_ytr_ability_one_with_the_people",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 사람과 함께 하는 자",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_ability_power_of_love|character_to_character_own",
+    "effectKey": "3k_dlc06_ability_power_of_love",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 사랑의 힘",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_ability_hold_firm|character_to_character_own",
+    "effectKey": "3k_dlc06_ability_hold_firm",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 사수",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_ability_scattering_blows|character_to_character_own",
+    "effectKey": "3k_dlc05_ability_scattering_blows",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 산개 공격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_death_ground|character_to_character_own",
+    "effectKey": "3k_ytr_ability_death_ground",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 살상 지대",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_tripleshot|character_to_character_own",
+    "effectKey": "ep_dyn_ability_tripleshot",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 삼중 사격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_stone_bulwark|character_to_character_own",
+    "effectKey": "3k_main_skill_stone_bulwark",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 석벽",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_foresight|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_foresight",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 선견지명",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_preach|character_to_character_own",
+    "effectKey": "3k_ytr_ability_preach",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 설교",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_fire_bomb|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_fire_bomb",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 소이탄",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_fire_bomb|character_to_character_own",
+    "effectKey": "ep_dyn_ability_fire_bomb",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 소이탄",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_emphatic_volley|character_to_character_own",
+    "effectKey": "3k_main_skill_emphatic_volley",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 속사",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_inspiring_surge|character_to_character_own",
+    "effectKey": "3k_main_skill_inspiring_surge",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 솟구치는 사기",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_cry_of_the_forest|character_to_character_own",
+    "effectKey": "3k_main_skill_cry_of_the_forest",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 숲의 포효",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_knowledge_of_the_body|character_to_character_own",
+    "effectKey": "3k_ytr_ability_knowledge_of_the_body",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 신체의 이해",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_ability_shot_to_the_heart|character_to_character_own",
+    "effectKey": "3k_main_ability_shot_to_the_heart",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 심장 추적자",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_stifling_deluge|character_to_character_own",
+    "effectKey": "3k_main_skill_stifling_deluge",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 쏟아지는 폭우",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_sweeping_arc|character_to_character_own",
+    "effectKey": "ep_dyn_ability_sweeping_arc",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 쓸어치기",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_assassinate|character_to_character_own",
+    "effectKey": "ep_dyn_ability_assassinate",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 암살",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_skill_targeted_strike|character_to_character_own",
+    "effectKey": "3k_dlc05_skill_targeted_strike",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 약점 공격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_ability_analyse_weakness|character_to_character_own",
+    "effectKey": "3k_dlc05_ability_analyse_weakness",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 약점 파악",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_rage_of_lu_bu|character_to_character_own",
+    "effectKey": "3k_main_skill_rage_of_lu_bu",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 여포의 분노",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_distant_courage|character_to_character_own",
+    "effectKey": "3k_main_skill_distant_courage",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 용기의 외침",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_sight_of_the_dragon|character_to_character_own",
+    "effectKey": "3k_main_skill_sight_of_the_dragon",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 용의 눈",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_the_dragons_gaze|character_to_character_own",
+    "effectKey": "3k_main_skill_the_dragons_gaze",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 용의 눈빛",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_imperious_presence|character_to_character_own",
+    "effectKey": "3k_main_skill_imperious_presence",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 위풍당당한 존재감",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_lord_of_the_people|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_lord_of_the_people",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 인공장군",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_inward_focus|character_to_character_own",
+    "effectKey": "3k_main_skill_inward_focus",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 자기 집중",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_natures_ally|character_to_character_own",
+    "effectKey": "3k_main_skill_natures_ally",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 자연의 벗",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_skill_natures_protection|character_to_character_own",
+    "effectKey": "3k_dlc06_skill_natures_protection",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 자연의 보호",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_elemental_vigour|character_to_character_own",
+    "effectKey": "3k_main_skill_elemental_vigour",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 자연의 활력",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_ability_tactical_withdrawal|character_to_character_own",
+    "effectKey": "3k_dlc05_ability_tactical_withdrawal",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 작전상 후퇴",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_skill_stalker|character_to_character_own",
+    "effectKey": "3k_dlc05_skill_stalker",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 잠행꾼",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_palm_strike|character_to_character_own",
+    "effectKey": "ep_dyn_ability_palm_strike",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 장법",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_from_the_ashes|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_from_the_ashes",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 잿더미로부터",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_condemned_howl|character_to_character_own",
+    "effectKey": "3k_main_skill_condemned_howl",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 저주의 선고",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_unstoppable|character_to_character_own",
+    "effectKey": "3k_main_skill_unstoppable",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 저지 불가",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_unstoppable_charge|character_to_character_own",
+    "effectKey": "ep_dyn_ability_unstoppable_charge",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 저지할 수 없는 돌격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_blazing_saddles|character_to_character_own",
+    "effectKey": "3k_main_skill_blazing_saddles",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 전광석화",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_all_fronts|character_to_character_own",
+    "effectKey": "3k_ytr_ability_all_fronts",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 전방 주시",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_turning_the_tide|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_turning_the_tide",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 전세 역전",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_way_of_war|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_way_of_war",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 전쟁의 도",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_sundering_strike|character_to_character_own",
+    "effectKey": "3k_main_skill_sundering_strike",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 절단 공격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_heavenly_grace|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_heavenly_grace",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 절세가인",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_resolve_of_the_righteous|character_to_character_own",
+    "effectKey": "3k_main_skill_resolve_of_the_righteous",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 정당한 결의",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_precision_shot|character_to_character_own",
+    "effectKey": "ep_dyn_ability_precision_shot",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 정밀 사격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_knowledge_of_the_mind|character_to_character_own",
+    "effectKey": "3k_ytr_ability_knowledge_of_the_mind",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 정신의 이해",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_cleansing_aura|character_to_character_own",
+    "effectKey": "ep_dyn_ability_cleansing_aura",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 정화의 기운",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc07_skill_ability_mock|character_to_character_own",
+    "effectKey": "3k_dlc07_skill_ability_mock",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 조롱",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_lord_of_the_land|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_lord_of_the_land",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 지공장군",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_seismic_slam|character_to_character_own",
+    "effectKey": "ep_dyn_ability_seismic_slam",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 지축 강타",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_earth_shattering_strike|character_to_character_own",
+    "effectKey": "3k_main_skill_earth_shattering_strike",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 지축을 뒤집는 일격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_commanding_shout|character_to_character_own",
+    "effectKey": "3k_ytr_ability_commanding_shout",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 지휘의 함성",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_clear_a_path|character_to_character_own",
+    "effectKey": "ep_dyn_ability_clear_a_path",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 진로 돌파",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_skill_subdue|character_to_character_own",
+    "effectKey": "3k_dlc06_skill_subdue",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 진압",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_roar_of_the_beast|character_to_character_own",
+    "effectKey": "3k_main_skill_roar_of_the_beast",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 짐승의 포효",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_lord_of_heaven|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_lord_of_heaven",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 천공장군",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_way_of_the_thunder|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_way_of_the_thunder",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 천둥의 길",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc07_skill_ability_heavenly_presence|character_to_character_own",
+    "effectKey": "3k_dlc07_skill_ability_heavenly_presence",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 천상의 존재감",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_final_rush|character_to_character_own",
+    "effectKey": "3k_main_skill_final_rush",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 최후의 돌격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_impetuous_charge|character_to_character_own",
+    "effectKey": "3k_main_skill_impetuous_charge",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 충동적 사기",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc05_skill_mending|character_to_character_own",
+    "effectKey": "3k_dlc05_skill_mending",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 치유",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_blade_breaker|character_to_character_own",
+    "effectKey": "3k_main_skill_blade_breaker",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 칼날 파괴",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_fleet_footed|character_to_character_own",
+    "effectKey": "3k_main_skill_fleet_footed",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 쾌속 이동",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_blazing_roar|character_to_character_own",
+    "effectKey": "3k_main_skill_blazing_roar",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 타오르는 포효",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_way_of_great_peace|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_way_of_great_peace",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 태평도",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_fervent_cheer|character_to_character_own",
+    "effectKey": "3k_main_skill_fervent_cheer",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 파괴적인 포효",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_judgement|character_to_character_own",
+    "effectKey": "3k_ytr_ability_judgement",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 판단",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc07_skill_ability_geographic_mastery|character_to_character_own",
+    "effectKey": "3k_dlc07_skill_ability_geographic_mastery",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 풍수지리",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_overzealous_energy|character_to_character_own",
+    "effectKey": "3k_main_skill_overzealous_energy",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 피의 격노",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_skill_desperate_rage|character_to_character_own",
+    "effectKey": "3k_dlc06_skill_desperate_rage",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 필사적인 분노",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_desperate_cry|character_to_character_own",
+    "effectKey": "3k_ytr_ability_desperate_cry",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 필사적인 외침",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc06_skill_blood_price|character_to_character_own",
+    "effectKey": "3k_dlc06_skill_blood_price",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 핏값",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_one_with_heaven|character_to_character_own",
+    "effectKey": "3k_ytr_ability_one_with_heaven",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 하늘과 함께 하는 자",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc07_skill_ability_xiezhi_roar|character_to_character_own",
+    "effectKey": "3k_dlc07_skill_ability_xiezhi_roar",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 해태의 포효",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_knowledge_of_the_spirit|character_to_character_own",
+    "effectKey": "3k_ytr_ability_knowledge_of_the_spirit",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 혼백의 이해",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_hail_of_arrows|character_to_character_own",
+    "effectKey": "3k_main_skill_hail_of_arrows",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 화살비",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_adamant_resolve|character_to_character_own",
+    "effectKey": "3k_main_skill_adamant_resolve",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 확고한 결의",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_ytr_ability_recovery|character_to_character_own",
+    "effectKey": "3k_ytr_ability_recovery",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 회복",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_binding_fury|character_to_character_own",
+    "effectKey": "3k_main_skill_binding_fury",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 휘감는 분노",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc07_skill_ability_ceasefire|character_to_character_own",
+    "effectKey": "3k_dlc07_skill_ability_ceasefire",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 휴전",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_sacrificial_strike|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_sacrificial_strike",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 희생의 일격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_ability_show_of_force|character_to_character_own",
+    "effectKey": "3k_dlc04_ability_show_of_force",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 힘의 과시",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_hamstring|character_to_character_own",
+    "effectKey": "3k_main_skill_hamstring",
+    "scopeKey": "character_to_character_own",
+    "name": "능력: 힘줄 끊기",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_night_battles_against|character_to_character_own_when_commanding",
+    "effectKey": "3k_main_effect_night_battles_against",
+    "scopeKey": "character_to_character_own_when_commanding",
+    "name": "다음을 상대로 야간 전투를 실행할 수 있음:",
+    "scope": "(통솔할 때)"
+  },
+  {
+    "id": "3k_main_effect_diplomacy_strategic_threat|character_minister_to_faction",
+    "effectKey": "3k_main_effect_diplomacy_strategic_threat",
+    "scopeKey": "character_minister_to_faction",
+    "name": "대부분의 세력에 대한 외교적 태도 (전략적 위협)",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_faction_mercenary_pool_cost_mod|character_minister_to_faction",
+    "effectKey": "3k_main_effect_faction_mercenary_pool_cost_mod",
+    "scopeKey": "character_minister_to_faction",
+    "name": "대장 수행원들의 모집 및 유지비",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_ancillary_hollow_square_formation|character_to_force_own",
+    "effectKey": "3k_main_ancillary_hollow_square_formation",
+    "scopeKey": "character_to_force_own",
+    "name": "대형 사용 가능: 공백 방진",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_ancillary_hollow_square_formation|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_hollow_square_formation",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "대형 사용 가능: 공백 방진",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_ancillary_testudo_formation|character_to_force_own",
+    "effectKey": "3k_main_ancillary_testudo_formation",
+    "scopeKey": "character_to_force_own",
+    "name": "대형 사용 가능: 귀갑진",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_ancillary_testudo_formation|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_testudo_formation",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "대형 사용 가능: 귀갑진",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_ancillary_diamond_formation|character_to_force_own",
+    "effectKey": "3k_main_ancillary_diamond_formation",
+    "scopeKey": "character_to_force_own",
+    "name": "대형 사용 가능: 마름모",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_ancillary_diamond_formation|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_diamond_formation",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "대형 사용 가능: 마름모",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_ancillary_shield_wall_formation|character_to_force_own",
+    "effectKey": "3k_main_ancillary_shield_wall_formation",
+    "scopeKey": "character_to_force_own",
+    "name": "대형 사용 가능: 방패벽",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_ancillary_shield_wall_formation|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_shield_wall_formation",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "대형 사용 가능: 방패벽",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_skill_loose_formation|character_to_force_own",
+    "effectKey": "3k_main_skill_loose_formation",
+    "scopeKey": "character_to_force_own",
+    "name": "대형 사용 가능: 산개",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_skill_loose_formation|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_skill_loose_formation",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "대형 사용 가능: 산개",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_skill_wedge_formation|character_to_force_own",
+    "effectKey": "3k_main_skill_wedge_formation",
+    "scopeKey": "character_to_force_own",
+    "name": "대형 사용 가능: 쐐기",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_skill_wedge_formation|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_skill_wedge_formation",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "대형 사용 가능: 쐐기",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_ancillary_circle_formation|character_to_force_own",
+    "effectKey": "3k_main_ancillary_circle_formation",
+    "scopeKey": "character_to_force_own",
+    "name": "대형 사용 가능: 원형",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_ancillary_circle_formation|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_circle_formation",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "대형 사용 가능: 원형",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_ancillary_pike_wall_formation|character_to_force_own",
+    "effectKey": "3k_main_ancillary_pike_wall_formation",
+    "scopeKey": "character_to_force_own",
+    "name": "대형 사용 가능: 장창벽",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_ancillary_pike_wall_formation|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_pike_wall_formation",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "대형 사용 가능: 장창벽",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_ancillary_spear_wall_formation|character_to_force_own",
+    "effectKey": "3k_main_ancillary_spear_wall_formation",
+    "scopeKey": "character_to_force_own",
+    "name": "대형 사용 가능: 창벽",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_ancillary_spear_wall_formation|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_spear_wall_formation",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "대형 사용 가능: 창벽",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_skill_fire_charge_bonus|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_skill_fire_charge_bonus",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "돌격 부가 효과",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_skill_fire_charge_bonus|character_to_character_own",
+    "effectKey": "3k_main_skill_fire_charge_bonus",
+    "scopeKey": "character_to_character_own",
+    "name": "돌격 부가 효과",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_charge_speed|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_character_stat_mod_charge_speed",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "돌격 속도",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_charge_speed|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_character_stat_mod_charge_speed",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "돌격 속도",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_charge_speed|army_to_army_own",
+    "effectKey": "3k_main_effect_character_stat_mod_charge_speed",
+    "scopeKey": "army_to_army_own",
+    "name": "돌격 속도",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_dlc04_deployables_caltrops_enable|character_to_force_own",
+    "effectKey": "3k_dlc04_deployables_caltrops_enable",
+    "scopeKey": "character_to_force_own",
+    "name": "마름쇠 사용 가능",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction_bonus_character|character_to_character_own_factionwide",
+    "effectKey": "3k_main_effect_characters_satisfaction_bonus_character",
+    "scopeKey": "character_to_character_own_factionwide",
+    "name": "만족도",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction_bonus_faction|character_to_character_own_factionwide",
+    "effectKey": "3k_main_effect_characters_satisfaction_bonus_faction",
+    "scopeKey": "character_to_character_own_factionwide",
+    "name": "만족도",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction_bonus_minister_traits|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_characters_satisfaction_bonus_minister_traits",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "만족도",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction_bonus_traits|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_characters_satisfaction_bonus_traits",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "만족도",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction_character_experience|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_characters_satisfaction_character_experience",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "만족도",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction_bonus_character|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_characters_satisfaction_bonus_character",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "만족도",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction_bonus_traits|character_to_character_own_forcewide",
+    "effectKey": "3k_main_effect_characters_satisfaction_bonus_traits",
+    "scopeKey": "character_to_character_own_forcewide",
+    "name": "만족도",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction_bonus_traits|character_to_character_own",
+    "effectKey": "3k_main_effect_characters_satisfaction_bonus_traits",
+    "scopeKey": "character_to_character_own",
+    "name": "만족도",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction_bonus_skills|character_to_character_own",
+    "effectKey": "3k_main_effect_characters_satisfaction_bonus_skills",
+    "scopeKey": "character_to_character_own",
+    "name": "만족도",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_skill_ambush_attack_chance|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_skill_ambush_attack_chance",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "매복 성공 확률",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_skill_ambush_attack_chance|character_to_force_own",
+    "effectKey": "3k_main_effect_skill_ambush_attack_chance",
+    "scopeKey": "character_to_force_own",
+    "name": "매복 성공 확률",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_skill_ambush_defence_chance|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_skill_ambush_defence_chance",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "매복을 피할 확률",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_skill_ambush_defence_chance|character_to_force_own",
+    "effectKey": "3k_main_effect_skill_ambush_defence_chance",
+    "scopeKey": "character_to_force_own",
+    "name": "매복을 피할 확률",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_damage_mod_earth_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_melee_damage_mod_earth_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "모든 근접 기병의 근접 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_tech_ammunition_increase_all|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_tech_ammunition_increase_all",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "모든 부대에 화살 및 탄환",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_tech_ammunition_increase_all|character_to_character_own_retinue",
+    "effectKey": "3k_main_effect_tech_ammunition_increase_all",
+    "scopeKey": "character_to_character_own_retinue",
+    "name": "모든 부대에 화살 및 탄환",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_faction_diplomacy_mod|character_minister_to_faction",
+    "effectKey": "3k_main_faction_diplomacy_mod",
+    "scopeKey": "character_minister_to_faction",
+    "name": "모든 세력과 외교 관계",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_all|character_to_region_own_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_all",
+    "scopeKey": "character_to_region_own_factionwide",
+    "name": "모든 수입원으로부터 얻는 수입",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_all_minister|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_all_minister",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "모든 수입원으로부터 얻는 수입",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_all|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_all",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "모든 수입원으로부터 얻는 수입",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_all|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_economy_gdp_mod_all",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "모든 수입원으로부터 얻는 수입",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_all|character_to_region_enemy_provincewide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_all",
+    "scopeKey": "character_to_region_enemy_provincewide",
+    "name": "모든 수입원으로부터 얻는 수입",
+    "scope": "(현지 군)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_charge_bonus_abs_all_when_attacking|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_charge_bonus_abs_all_when_attacking",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "모든 유닛에게 돌격 부가 효과",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_charge_bonus_abs_all_when_attacking|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_charge_bonus_abs_all_when_attacking",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "모든 유닛에게 돌격 부가 효과",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction|character_to_character_own_factionwide",
+    "effectKey": "3k_main_effect_characters_satisfaction",
+    "scopeKey": "character_to_character_own_factionwide",
+    "name": "모든 인물들의 만족도",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_characters_satisfaction",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "모든 인물들의 만족도",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction|character_to_character_provincewide",
+    "effectKey": "3k_main_effect_characters_satisfaction",
+    "scopeKey": "character_to_character_provincewide",
+    "name": "모든 인물들의 만족도",
+    "scope": "(현지 군)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_armour_mod_wood_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_armour_mod_wood_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "모든 창 보병 갑옷",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_armour_mod_wood_units|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_armour_mod_wood_units",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "모든 창 보병 갑옷",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_armour_mod_fire_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_armour_mod_fire_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "모든 충격 기병 갑옷",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_damage_mod_fire_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_melee_damage_mod_fire_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "모든 충격 기병의 근접 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_damage_mod_fire_units|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_melee_damage_mod_fire_units",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "모든 충격 기병의 근접 피해",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_faction_trait_liu_bei_free_militia|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_faction_trait_liu_bei_free_militia",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "민병대 보병 유지비",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_enemy_forces_when_self_attacking|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_morale_enemy_forces_when_self_attacking",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "방어하는 적의 사기",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_enemy_forces_when_self_attacking|character_to_character_own",
+    "effectKey": "3k_main_effect_unit_stats_morale_enemy_forces_when_self_attacking",
+    "scopeKey": "character_to_character_own",
+    "name": "방어하는 적의 사기",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_own_forces_when_defending|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_morale_own_forces_when_defending",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "방어할 때 사기",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_own_forces_when_defending|character_to_character_own_retinue",
+    "effectKey": "3k_main_effect_unit_stats_morale_own_forces_when_defending",
+    "scopeKey": "character_to_character_own_retinue",
+    "name": "방어할 때 사기",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_own_forces_when_defending|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_unit_stats_morale_own_forces_when_defending",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "방어할 때 사기",
+    "scope": "(통솔 장수일 때)"
+  },
+  {
+    "id": "3k_main_effect_province_recolonisation_and_building_conversion_cost|character_minister_to_faction",
+    "effectKey": "3k_main_effect_province_recolonisation_and_building_conversion_cost",
+    "scopeKey": "character_minister_to_faction",
+    "name": "버려진 정착지의 질서 확립 비용이 절반으로 감소합니다.",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_province_mustering_speed|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_province_mustering_speed",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "병력 동원 턴",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_mustering_speed|character_to_force_own",
+    "effectKey": "3k_main_effect_province_mustering_speed",
+    "scopeKey": "character_to_force_own",
+    "name": "병력 동원 턴",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_province_mustering_speed|character_to_force_own_provincewide",
+    "effectKey": "3k_main_effect_province_mustering_speed",
+    "scopeKey": "character_to_force_own_provincewide",
+    "name": "병력 동원 턴",
+    "scope": "(현지 군에 있는 아군)"
+  },
+  {
+    "id": "3k_main_effect_character_attribute_instinct_mod|character_to_character_own",
+    "effectKey": "3k_main_effect_character_attribute_instinct_mod",
+    "scopeKey": "character_to_character_own",
+    "name": "본능",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_attribute_mighty_knockback|character_to_character_own",
+    "effectKey": "3k_main_effect_attribute_mighty_knockback",
+    "scopeKey": "character_to_character_own",
+    "name": "부여 효과: 강력한 돌격",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_attribute_encourages|character_to_character_own",
+    "effectKey": "3k_main_effect_attribute_encourages",
+    "scopeKey": "character_to_character_own",
+    "name": "부여 효과: 고무",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_attribute_immune_to_psychology|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_attribute_immune_to_psychology",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 공포 및 섬뜩함 유발 면역",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_skill_cause_fear|character_to_character_own",
+    "effectKey": "3k_main_skill_cause_fear",
+    "scopeKey": "character_to_character_own",
+    "name": "부여 효과: 공포 유발",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_attribute_scare_immune|character_to_character_own",
+    "effectKey": "3k_main_effect_attribute_scare_immune",
+    "scopeKey": "character_to_character_own",
+    "name": "부여 효과: 공포 유발 면역",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_unit_attribute_disciplined|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_attribute_disciplined",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 규율",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_attribute_disciplined|character_to_character_own",
+    "effectKey": "3k_main_effect_unit_attribute_disciplined",
+    "scopeKey": "character_to_character_own",
+    "name": "부여 효과: 규율",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_enable_projectile_poison_arrows|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_enable_projectile_poison_arrows",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 독화살",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_ancillary_charge_negate|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_charge_negate",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 돌격 무효",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_skill_unbreakable|character_to_character_own",
+    "effectKey": "3k_main_skill_unbreakable",
+    "scopeKey": "character_to_character_own",
+    "name": "부여 효과: 불굴",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_enable_projectile_fire_arrows|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_enable_projectile_fire_arrows",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 불화살",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_skill_fire_arrows|character_to_force_own",
+    "effectKey": "3k_main_skill_fire_arrows",
+    "scopeKey": "character_to_force_own",
+    "name": "부여 효과: 불화살 및 불화살 사격",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_ancillary_cause_terror|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_cause_terror",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 섬뜩함 유발",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_faction_trait_zhang_yan_1|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_faction_trait_zhang_yan_1",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "부여 효과: 숲 제약 무시",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_skill_ignore_forest_penalties|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_skill_ignore_forest_penalties",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "부여 효과: 숲 제약 무시",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_ancillary_ignore_forest_penalties|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_ignore_forest_penalties",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 숲 제약 무시",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_skill_ignore_forest_penalties|character_to_character_own",
+    "effectKey": "3k_main_skill_ignore_forest_penalties",
+    "scopeKey": "character_to_character_own",
+    "name": "부여 효과: 숲 제약 무시",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_skill_night_battles|character_to_character_own_forcewide",
+    "effectKey": "3k_main_skill_night_battles",
+    "scopeKey": "character_to_character_own_forcewide",
+    "name": "부여 효과: 야간 전투",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_skill_guerrilla_deployment|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_skill_guerrilla_deployment",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 유격 배치",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_skill_guerrilla_deployment|character_to_force_own",
+    "effectKey": "3k_main_skill_guerrilla_deployment",
+    "scopeKey": "character_to_force_own",
+    "name": "부여 효과: 유격 배치",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_ancillary_stalk|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_ancillary_stalk",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "부여 효과: 잠행",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_ancillary_stalk|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_stalk",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 잠행",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_ancillary_stalk|character_to_character_own",
+    "effectKey": "3k_main_ancillary_stalk",
+    "scopeKey": "character_to_character_own",
+    "name": "부여 효과: 잠행",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "ep_dyn_ability_immunity_to_fatigue|character_to_character_own",
+    "effectKey": "ep_dyn_ability_immunity_to_fatigue",
+    "scopeKey": "character_to_character_own",
+    "name": "부여 효과: 피로 면역",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_ancillary_fatigue_resistance|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_ancillary_fatigue_resistance",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "부여 효과: 피로 저항",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_ancillary_fatigue_resistance|character_to_character_own_retinue",
+    "effectKey": "3k_main_ancillary_fatigue_resistance",
+    "scopeKey": "character_to_character_own_retinue",
+    "name": "부여 효과: 피로 저항",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_ancillary_fatigue_resistance|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_ancillary_fatigue_resistance",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 피로 저항",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_enable_projectile_fire_artillery|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_enable_projectile_fire_artillery",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "부여 효과: 화염탄",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_province_corruption|character_to_province_own_factionwide",
+    "effectKey": "3k_main_effect_province_corruption",
+    "scopeKey": "character_to_province_own_factionwide",
+    "name": "부패",
+    "scope": "(모든 군)"
+  },
+  {
+    "id": "3k_main_effect_province_corruption|character_minister_to_province_factionwide",
+    "effectKey": "3k_main_effect_province_corruption",
+    "scopeKey": "character_minister_to_province_factionwide",
+    "name": "부패",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_corruption|character_to_province_own_when_governor",
+    "effectKey": "3k_main_effect_province_corruption",
+    "scopeKey": "character_to_province_own_when_governor",
+    "name": "부패",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_province_corruption|character_to_province_own",
+    "effectKey": "3k_main_effect_province_corruption",
+    "scopeKey": "character_to_province_own",
+    "name": "부패",
+    "scope": "(현지 군)"
+  },
+  {
+    "id": "3k_main_faction_trait_ma_teng_2_protector_of_the_silk_road|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_faction_trait_ma_teng_2_protector_of_the_silk_road",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "비단 및 향신료 수입",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_silk|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_silk",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "비단 수입",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_supply_stockpile_abs_increase_from_characters|character_minister_to_province_factionwide",
+    "effectKey": "3k_main_effect_province_supply_stockpile_abs_increase_from_characters",
+    "scopeKey": "character_minister_to_province_factionwide",
+    "name": "비축 물자",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_supply_stockpile_abs_increase_from_characters|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_province_supply_stockpile_abs_increase_from_characters",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "비축 물자",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_supply_stockpile_abs_increase_from_characters|character_to_province_own_when_governor",
+    "effectKey": "3k_main_effect_province_supply_stockpile_abs_increase_from_characters",
+    "scopeKey": "character_to_province_own_when_governor",
+    "name": "비축 물자",
+    "scope": "(태수로 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_background_income_poor|dummy_scope_if_faction_leader",
+    "effectKey": "3k_main_effect_background_income_poor",
+    "scopeKey": "dummy_scope_if_faction_leader",
+    "name": "빈곤한 배경: 가문 영토의 수입",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_recruitment_cost_ranged_cavalry|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_army_campaign_recruitment_cost_ranged_cavalry",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "사격 기병 부대 모집 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_abs|character_to_character_own_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_morale_abs",
+    "scopeKey": "character_to_character_own_factionwide",
+    "name": "사기",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_abs|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_morale_abs",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "사기",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_abs|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_morale_abs",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "사기",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_abs|character_to_character_own_retinue",
+    "effectKey": "3k_main_effect_unit_stats_morale_abs",
+    "scopeKey": "character_to_character_own_retinue",
+    "name": "사기",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_abs|character_to_force_own",
+    "effectKey": "3k_main_effect_unit_stats_morale_abs",
+    "scopeKey": "character_to_force_own",
+    "name": "사기",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_abs|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_unit_stats_morale_abs",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "사기",
+    "scope": "(통솔할 때)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_abs|army_to_army_own",
+    "effectKey": "3k_main_effect_unit_stats_morale_abs",
+    "scopeKey": "army_to_army_own",
+    "name": "사기",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_abs|character_to_character_own_forcewide",
+    "effectKey": "3k_main_effect_unit_stats_morale_abs",
+    "scopeKey": "character_to_character_own_forcewide",
+    "name": "사기",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_abs|character_to_force_enemy_regionwide",
+    "effectKey": "3k_main_effect_unit_stats_morale_abs",
+    "scopeKey": "character_to_force_enemy_regionwide",
+    "name": "사기",
+    "scope": "(현지 지역에 있는 적군)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_industry|character_to_region_own_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_industry",
+    "scopeKey": "character_to_region_own_factionwide",
+    "name": "산업 수입",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_industry|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_industry",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "산업 수입",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_industry|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_economy_gdp_mod_industry",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "산업 수입",
+    "scope": "(태수로 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_commerce_and_commodities|character_to_region_own_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_commerce_and_commodities",
+    "scopeKey": "character_to_region_own_factionwide",
+    "name": "상업 및 비단, 향신료 수입",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_commerce_and_commodities|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_economy_gdp_mod_commerce_and_commodities",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "상업 및 비단, 향신료 수입",
+    "scope": "(태수로 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_commerce|character_to_region_own_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_commerce",
+    "scopeKey": "character_to_region_own_factionwide",
+    "name": "상업 수입",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_commerce|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_commerce",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "상업 수입",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_commerce|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_economy_gdp_mod_commerce",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "상업 수입",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_unit_rank_new_recruits_infantry_polearm|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_unit_rank_new_recruits_infantry_polearm",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "새로 모집한 극 보병의 등급",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_unit_xp_mod_metal_units|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_unit_xp_mod_metal_units",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "새로 모집한 근접 보병의 등급",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_rank_new_recruits_cavalry|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_unit_rank_new_recruits_cavalry",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "새로 모집한 모든 기병 부대의 등급",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_rank_new_recruits|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_unit_rank_new_recruits",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "새로 모집한 모든 부대의 등급",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_rank_new_recruits_ranged|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_unit_rank_new_recruits_ranged",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "새로 모집한 모든 원거리 부대의 등급",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_rank_new_recruits_black_mountain|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_unit_rank_new_recruits_black_mountain",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "새로 모집한 모든 흑산 부대의 등급",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_faction_trait_liu_bei_militia_ranks|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_faction_trait_liu_bei_militia_ranks",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "새로 모집한 민병대의 등급",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_faction_support_gain|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_faction_support_gain",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "세력 지지",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_diplomacy_modify_vassal_income|character_minister_to_faction",
+    "effectKey": "3k_main_effect_diplomacy_modify_vassal_income",
+    "scopeKey": "character_minister_to_faction",
+    "name": "속국으로부터 받는 외교적 수입",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_battle_movement_speed|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_character_stat_mod_battle_movement_speed",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "속도",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_battle_movement_speed|character_to_character_own_retinue",
+    "effectKey": "3k_main_effect_character_stat_mod_battle_movement_speed",
+    "scopeKey": "character_to_character_own_retinue",
+    "name": "속도",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_battle_movement_speed|character_to_force_own",
+    "effectKey": "3k_main_effect_character_stat_mod_battle_movement_speed",
+    "scopeKey": "character_to_force_own",
+    "name": "속도",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_battle_movement_speed|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_character_stat_mod_battle_movement_speed",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "속도",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_battle_movement_speed|character_to_character_own",
+    "effectKey": "3k_main_effect_character_stat_mod_battle_movement_speed",
+    "scopeKey": "character_to_character_own",
+    "name": "속도",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_force_retinue_upkeep|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_force_retinue_upkeep",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "수행원 유지비",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_retinue_upkeep|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_force_retinue_upkeep",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "수행원 유지비",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_force_retinue_upkeep|character_to_character_own",
+    "effectKey": "3k_main_effect_force_retinue_upkeep",
+    "scopeKey": "character_to_character_own",
+    "name": "수행원 유지비",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_job_satisfaction_penalty_modifier_reduced|character_to_character_own_forcewide",
+    "effectKey": "3k_main_effect_character_job_satisfaction_penalty_modifier_reduced",
+    "scopeKey": "character_to_character_own_forcewide",
+    "name": "승진 욕망",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_effect_character_job_satisfaction_penalty_modifier_increased|character_to_character_own",
+    "effectKey": "3k_main_effect_character_job_satisfaction_penalty_modifier_increased",
+    "scopeKey": "character_to_character_own",
+    "name": "승진 욕망",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_job_satisfaction_penalty_modifier_reduced|character_to_character_own",
+    "effectKey": "3k_main_effect_character_job_satisfaction_penalty_modifier_reduced",
+    "scopeKey": "character_to_character_own",
+    "name": "승진 욕망",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_job_satisfaction_ignored|character_to_character_own",
+    "effectKey": "3k_main_effect_character_job_satisfaction_ignored",
+    "scopeKey": "character_to_character_own",
+    "name": "승진 욕망 없음",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_province_food_abs_characters|character_to_faction_own_enemy_territory",
+    "effectKey": "3k_main_effect_province_food_abs_characters",
+    "scopeKey": "character_to_faction_own_enemy_territory",
+    "name": "식량 생산",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_food_abs_characters|character_minister_to_faction",
+    "effectKey": "3k_main_effect_province_food_abs_characters",
+    "scopeKey": "character_minister_to_faction",
+    "name": "식량 생산",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_province_food_mod|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_province_food_mod",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "식량 생산",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_food_mod|character_minister_to_province_factionwide",
+    "effectKey": "3k_main_effect_province_food_mod",
+    "scopeKey": "character_minister_to_province_factionwide",
+    "name": "식량 생산",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_food_abs_characters|character_to_province_own_when_governor",
+    "effectKey": "3k_main_effect_province_food_abs_characters",
+    "scopeKey": "character_to_province_own_when_governor",
+    "name": "식량 생산",
+    "scope": "(태수로 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_upkeep_cost_mod|character_to_faction",
+    "effectKey": "3k_main_effect_undercover_character_upkeep_cost_mod",
+    "scopeKey": "character_to_faction",
+    "name": "신규 첩자 유지비",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_upkeep_cost_mod|character_minister_to_faction",
+    "effectKey": "3k_main_effect_undercover_character_upkeep_cost_mod",
+    "scopeKey": "character_minister_to_faction",
+    "name": "신규 첩자 유지비",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_recruitment_cost_all|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_all_campaign_recruitment_cost_all",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "신병 모집 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_recruitment_cost_all|character_to_character_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_force_all_campaign_recruitment_cost_all",
+    "scopeKey": "character_to_character_own_provincewide_when_governor",
+    "name": "신병 모집 비용",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_recruitment_cost_all|character_to_character_own_forcewide",
+    "effectKey": "3k_main_effect_force_all_campaign_recruitment_cost_all",
+    "scopeKey": "character_to_character_own_forcewide",
+    "name": "신병 모집 비용",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_own_territory|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_unit_stats_morale_own_territory",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "아군 영토에서의 사기",
+    "scope": "(통솔 장수일 때)"
+  },
+  {
+    "id": "3k_dlc06_effect_unit_stats_unit_upkeep_animal_units|character_minister_to_faction",
+    "effectKey": "3k_dlc06_effect_unit_stats_unit_upkeep_animal_units",
+    "scopeKey": "character_minister_to_faction",
+    "name": "야수 부대 유지비",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_technology_research_points|character_to_faction_unseen",
+    "effectKey": "3k_main_effect_technology_research_points",
+    "scopeKey": "character_to_faction_unseen",
+    "name": "연구 속도",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_technology_research_points|character_minister_to_faction",
+    "effectKey": "3k_main_effect_technology_research_points",
+    "scopeKey": "character_minister_to_faction",
+    "name": "연구 속도",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_ranged_damage_crossbows|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_ranged_damage_crossbows",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "연노 원거리 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_dlc04_deployables_smokescreen_enable|character_to_force_own",
+    "effectKey": "3k_dlc04_deployables_smokescreen_enable",
+    "scopeKey": "character_to_force_own",
+    "name": "연막 사용 가능",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_maximum_cover_point_mod|character_to_character_own",
+    "effectKey": "3k_main_effect_undercover_character_maximum_cover_point_mod",
+    "scopeKey": "character_to_character_own",
+    "name": "염탐 중에 최대 첩보",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_cover_points_per_turn_mod|character_minister_to_character_undercover_factionwide",
+    "effectKey": "3k_main_effect_undercover_character_cover_points_per_turn_mod",
+    "scopeKey": "character_minister_to_character_undercover_factionwide",
+    "name": "염탐 중에 턴당 첩보 획득",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_cover_points_per_turn_mod|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_undercover_character_cover_points_per_turn_mod",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "염탐 중에 턴당 첩보 획득",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_cover_points_per_turn_mod|character_to_character_own",
+    "effectKey": "3k_main_effect_undercover_character_cover_points_per_turn_mod",
+    "scopeKey": "character_to_character_own",
+    "name": "염탐 중에 턴당 첩보 획득",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_dlc04_effect_pooled_resource_dynasty_influence_increase_from_characters|character_to_faction_unseen",
+    "effectKey": "3k_dlc04_effect_pooled_resource_dynasty_influence_increase_from_characters",
+    "scopeKey": "character_to_faction_unseen",
+    "name": "왕실 영향력",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_faction_mercenary_pool_cost_mod_sun_jian|character_minister_to_faction",
+    "effectKey": "3k_main_effect_faction_mercenary_pool_cost_mod_sun_jian",
+    "scopeKey": "character_minister_to_faction",
+    "name": "용병 수행원들의 모집 및 유지비",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_ap_damage_missile|character_to_force_own",
+    "effectKey": "3k_main_effect_character_stat_mod_ap_damage_missile",
+    "scopeKey": "character_to_force_own",
+    "name": "원거리 갑옷 관통 피해",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_ap_damage_missile|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_character_stat_mod_ap_damage_missile",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "원거리 갑옷 관통 피해",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_force_army_reload|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_force_army_reload",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "원거리 발사 속도",
+    "scope": "(통솔 장수일 때)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_missile_defence|character_to_character_own",
+    "effectKey": "3k_main_effect_character_stat_mod_missile_defence",
+    "scopeKey": "character_to_character_own",
+    "name": "원거리 방어 확률",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_attack_rate_ranged_units|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_attack_rate_ranged_units",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "원거리 부대 공격 속도",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_recruitment_cost_ranged|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_army_campaign_recruitment_cost_ranged",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "원거리 부대 모집 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_unit_upkeep_water_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_unit_upkeep_water_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "원거리 부대 유지비",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_ranged_ap_damage_water_units|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_ranged_ap_damage_water_units",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "원거리 부대의 갑옷 관통 피해",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_ranged_damage_water_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_ranged_damage_water_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "원거리 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_missile_damage|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_character_stat_mod_missile_damage",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "원거리 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_ranged_damage_water_units|character_to_force_own",
+    "effectKey": "3k_main_effect_unit_stats_ranged_damage_water_units",
+    "scopeKey": "character_to_force_own",
+    "name": "원거리 피해",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_missile_damage|character_to_force_own",
+    "effectKey": "3k_main_effect_character_stat_mod_missile_damage",
+    "scopeKey": "character_to_force_own",
+    "name": "원거리 피해",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_ranged_damage_water_units|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_ranged_damage_water_units",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "원거리 피해",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_missile_damage|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_character_stat_mod_missile_damage",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "원거리 피해",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_missile_damage|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_character_stat_mod_missile_damage",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "원거리 피해",
+    "scope": "(통솔할 때)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_ranged_damage_water_units|character_to_character_own_forcewide",
+    "effectKey": "3k_main_effect_unit_stats_ranged_damage_water_units",
+    "scopeKey": "character_to_character_own_forcewide",
+    "name": "원거리 피해",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "ep_effect_faction_resource_sima_lun_subterfuge_gain_people_in_power|character_minister_to_faction_unseen",
+    "effectKey": "ep_effect_faction_resource_sima_lun_subterfuge_gain_people_in_power",
+    "scopeKey": "character_minister_to_faction_unseen",
+    "name": "음모",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_stance_ambush_chance|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_stance_ambush_chance",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "이 군대가 공격하는 적군의 매복 확률",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_dlc05_ability_unlocks_duelling|character_to_character_own",
+    "effectKey": "3k_dlc05_ability_unlocks_duelling",
+    "scopeKey": "character_to_character_own",
+    "name": "이 인물은 결투가 가능합니다",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_province_population_attraction_from_characters|character_to_province_own_factionwide",
+    "effectKey": "3k_main_effect_province_population_attraction_from_characters",
+    "scopeKey": "character_to_province_own_factionwide",
+    "name": "인구 성장",
+    "scope": "(모든 군)"
+  },
+  {
+    "id": "3k_main_effect_province_population_attraction_from_characters_minister|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_province_population_attraction_from_characters_minister",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "인구 성장",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_population_attraction_from_characters|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_province_population_attraction_from_characters",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "인구 성장",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_population_attraction_from_characters_people_in_power|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_province_population_attraction_from_characters_people_in_power",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "인구 성장",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_faction_trait_kong_rong_1|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_faction_trait_kong_rong_1",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "인구 성장",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_province_population_attraction_from_characters_administrators|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_province_population_attraction_from_characters_administrators",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "인구 성장",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_province_population_attraction_from_characters|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_province_population_attraction_from_characters",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "인구 성장",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_province_population_attraction_from_characters_people_in_power|character_to_region_own_provincewide_when_governor",
+    "effectKey": "3k_main_effect_province_population_attraction_from_characters_people_in_power",
+    "scopeKey": "character_to_region_own_provincewide_when_governor",
+    "name": "인구 성장",
+    "scope": "(태수가 있는 군)"
+  },
+  {
+    "id": "3k_main_effect_characters_experience_bonus|character_to_character_own_factionwide",
+    "effectKey": "3k_main_effect_characters_experience_bonus",
+    "scopeKey": "character_to_character_own_factionwide",
+    "name": "인물의 경험",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_characters_experience_bonus|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_characters_experience_bonus",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "인물의 경험",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_characters_experience_bonus|character_to_character_own_forcewide",
+    "effectKey": "3k_main_effect_characters_experience_bonus",
+    "scopeKey": "character_to_character_own_forcewide",
+    "name": "인물의 경험",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_effect_characters_experience_bonus|character_to_character_own",
+    "effectKey": "3k_main_effect_characters_experience_bonus",
+    "scopeKey": "character_to_character_own",
+    "name": "인물의 경험",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_salary|character_to_faction",
+    "effectKey": "3k_main_effect_character_salary",
+    "scopeKey": "character_to_faction",
+    "name": "인물의 녹봉",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_character_salary|character_minister_to_faction",
+    "effectKey": "3k_main_effect_character_salary",
+    "scopeKey": "character_minister_to_faction",
+    "name": "인물의 녹봉",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_character_salary|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_character_salary",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "인물의 녹봉",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_character_salary|character_to_character_own",
+    "effectKey": "3k_main_effect_character_salary",
+    "scopeKey": "character_to_character_own",
+    "name": "인물의 녹봉",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_progression_limit_governor|character_minister_to_faction",
+    "effectKey": "3k_main_effect_progression_limit_governor",
+    "scopeKey": "character_minister_to_faction",
+    "name": "임명 가능 태수직",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_health_records_bodyguard|character_to_character_own",
+    "effectKey": "3k_main_effect_character_stat_mod_health_records_bodyguard",
+    "scopeKey": "character_to_character_own",
+    "name": "장군의 경호원 규모",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_health_romance_personal|character_to_character_own",
+    "effectKey": "3k_main_effect_character_stat_mod_health_romance_personal",
+    "scopeKey": "character_to_character_own",
+    "name": "장군의 생명력",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_ancillary_general_aura_mod|character_to_character_own",
+    "effectKey": "3k_main_ancillary_general_aura_mod",
+    "scopeKey": "character_to_character_own",
+    "name": "장군의 영향력 범위",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_force_redeployment_cost|character_minister_to_faction",
+    "effectKey": "3k_main_effect_force_redeployment_cost",
+    "scopeKey": "character_minister_to_faction",
+    "name": "재배치 비용",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_character_wealth|character_to_character_own",
+    "effectKey": "3k_main_character_wealth",
+    "scopeKey": "character_to_character_own",
+    "name": "재산",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_province_security_attrition_hostile_force|character_minister_to_force_hostile_factionwide",
+    "effectKey": "3k_main_effect_province_security_attrition_hostile_force",
+    "scopeKey": "character_minister_to_force_hostile_factionwide",
+    "name": "적 병력의 소모 피해",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_military_supplies_enemy_territory_from_characters|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_force_military_supplies_enemy_territory_from_characters",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "적 영토에서 군량",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_military_supplies_enemy_territory_from_characters|character_to_force_own_enemy_territory",
+    "effectKey": "3k_main_effect_force_military_supplies_enemy_territory_from_characters",
+    "scopeKey": "character_to_force_own_enemy_territory",
+    "name": "적 영토에서 군량",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_effect_force_military_supplies_enemy_territory_from_characters|character_to_force_own_enemy_territory_when_commanding",
+    "effectKey": "3k_main_effect_force_military_supplies_enemy_territory_from_characters",
+    "scopeKey": "character_to_force_own_enemy_territory_when_commanding",
+    "name": "적 영토에서 군량",
+    "scope": "(통솔할 때)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_enemy_territory|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_morale_enemy_territory",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "적 영토에서의 사기",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_morale_enemy_territory|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_unit_stats_morale_enemy_territory",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "적 영토에서의 사기",
+    "scope": "(통솔할 때)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_defence_against_action_cover_cost_bonus|character_to_faction",
+    "effectKey": "3k_main_effect_undercover_character_defence_against_action_cover_cost_bonus",
+    "scopeKey": "character_to_faction",
+    "name": "적 첩자의 첩보 비용",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_defence_against_action_cover_cost_bonus|character_minister_to_faction",
+    "effectKey": "3k_main_effect_undercover_character_defence_against_action_cover_cost_bonus",
+    "scopeKey": "character_minister_to_faction",
+    "name": "적 첩자의 첩보 비용",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_defence_against_action_cover_cost_bonus|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_undercover_character_defence_against_action_cover_cost_bonus",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "적 첩자의 첩보 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_defence_against_action_network_cost_bonus|character_to_faction",
+    "effectKey": "3k_main_effect_undercover_character_defence_against_action_network_cost_bonus",
+    "scopeKey": "character_to_faction",
+    "name": "적 첩자의 첩보망 비용",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_defence_against_action_network_cost_bonus|character_minister_to_faction",
+    "effectKey": "3k_main_effect_undercover_character_defence_against_action_network_cost_bonus",
+    "scopeKey": "character_minister_to_faction",
+    "name": "적 첩자의 첩보망 비용",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_character_attribute_expertise_mod|character_to_character_own",
+    "effectKey": "3k_main_effect_character_attribute_expertise_mod",
+    "scopeKey": "character_to_character_own",
+    "name": "전문성",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_captives_escape_chance|character_to_character_own",
+    "effectKey": "3k_main_effect_character_captives_escape_chance",
+    "scopeKey": "character_to_character_own",
+    "name": "전투 후 생포를 피해 도망칠 확률",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_captives_capture_chance|character_to_character_own",
+    "effectKey": "3k_main_effect_character_captives_capture_chance",
+    "scopeKey": "character_to_character_own",
+    "name": "전투 후 적 군관 포획 확률",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_faction_trait_zhang_yan_3|character_minister_to_faction",
+    "effectKey": "3k_main_faction_trait_zhang_yan_3",
+    "scopeKey": "character_minister_to_faction",
+    "name": "전투 후 전리품 수입",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_post_battle_loot_income|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_all_campaign_post_battle_loot_income",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "전투 후 전리품 수입",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_post_battle_loot_income|character_to_character_own_when_present",
+    "effectKey": "3k_main_effect_force_all_campaign_post_battle_loot_income",
+    "scopeKey": "character_to_character_own_when_present",
+    "name": "전투 후 전리품 수입",
+    "scope": "(위치할 경우)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_post_battle_loot_income|character_to_character_own_when_commanding",
+    "effectKey": "3k_main_effect_force_all_campaign_post_battle_loot_income",
+    "scopeKey": "character_to_character_own_when_commanding",
+    "name": "전투 후 전리품 수입",
+    "scope": "(통솔할 때)"
+  },
+  {
+    "id": "3k_main_skill_run_speed|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_skill_run_speed",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "전투시 달리기 속도",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_loot_income|character_minister_to_faction",
+    "effectKey": "3k_main_effect_force_all_campaign_loot_income",
+    "scopeKey": "character_minister_to_faction",
+    "name": "정착지 약탈 수입",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_loot_income|character_to_character_own_when_present",
+    "effectKey": "3k_main_effect_force_all_campaign_loot_income",
+    "scopeKey": "character_to_character_own_when_present",
+    "name": "정착지 약탈 수입",
+    "scope": "(위치할 경우)"
+  },
+  {
+    "id": "3k_dlc04_effect_unit_stats_unit_upkeep_imperial_units|character_to_force_own_when_commanding",
+    "effectKey": "3k_dlc04_effect_unit_stats_unit_upkeep_imperial_units",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "제국군 부대 유지비",
+    "scope": "(통솔할 때)"
+  },
+  {
+    "id": "3k_main_effect_region_garrison_replenishment|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_region_garrison_replenishment",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "주둔군 충원",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_dlc04_effect_region_fervour_regional_characters|character_to_region_any_in_adjacent_province",
+    "effectKey": "3k_dlc04_effect_region_fervour_regional_characters",
+    "scopeKey": "character_to_region_any_in_adjacent_province",
+    "name": "지역 열의",
+    "scope": "(인접 군)"
+  },
+  {
+    "id": "3k_dlc04_effect_region_fervour_regional_characters|character_to_region_any",
+    "effectKey": "3k_dlc04_effect_region_fervour_regional_characters",
+    "scopeKey": "character_to_region_any",
+    "name": "지역 열의",
+    "scope": "(현지 지역)"
+  },
+  {
+    "id": "3k_main_ancillary_reinforcement_range_mod|character_minister_to_character_factionwide_unseen",
+    "effectKey": "3k_main_ancillary_reinforcement_range_mod",
+    "scopeKey": "character_minister_to_character_factionwide_unseen",
+    "name": "지원군 적용 범위",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_ancillary_reinforcement_range_mod|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_ancillary_reinforcement_range_mod",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "지원군 적용 범위",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_ancillary_reinforcement_range_mod|character_to_character_own_when_commanding",
+    "effectKey": "3k_main_ancillary_reinforcement_range_mod",
+    "scopeKey": "character_to_character_own_when_commanding",
+    "name": "지원군 적용 범위",
+    "scope": "(통솔 장수일 때)"
+  },
+  {
+    "id": "3k_main_effect_characters_satisfaction_commander_infrastructure|character_to_character_own_factionwide",
+    "effectKey": "3k_main_effect_characters_satisfaction_commander_infrastructure",
+    "scopeKey": "character_to_character_own_factionwide",
+    "name": "지휘관들의 만족도",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_recruitment_cost_chen|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_army_campaign_recruitment_cost_chen",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "진 부대 모집 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_recruitment_cost_weapon|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_army_campaign_recruitment_cost_weapon",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "창 보병 모집 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_damage_mod_wood_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_melee_damage_mod_wood_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "창 보병의 근접 공격력",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_melee_defence_mod_wood_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_melee_defence_mod_wood_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "창 보병의 근접 회피",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_charge_bonus_abs_wood_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_charge_bonus_abs_wood_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "창 보병의 돌격 부가 효과",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_character_attribute_cunning_mod|character_to_character_own",
+    "effectKey": "3k_main_effect_character_attribute_cunning_mod",
+    "scopeKey": "character_to_character_own",
+    "name": "책략",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_additional_discover_chance|character_to_character_own_factionwide",
+    "effectKey": "3k_main_effect_undercover_character_additional_discover_chance",
+    "scopeKey": "character_to_character_own_factionwide",
+    "name": "첩보 활동 실행 시 발각 확률",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_cover_point_cost_bonus|character_to_character_own_factionwide",
+    "effectKey": "3k_main_effect_undercover_character_cover_point_cost_bonus",
+    "scopeKey": "character_to_character_own_factionwide",
+    "name": "첩보 활동 실행 시 첩보 비용",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_network_cost_bonus|character_minister_to_faction",
+    "effectKey": "3k_main_effect_undercover_character_network_cost_bonus",
+    "scopeKey": "character_minister_to_faction",
+    "name": "첩보 활동 실행 시 첩보망 비용",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_undercover_character_max_count_bonus|character_minister_to_faction",
+    "effectKey": "3k_main_effect_undercover_character_max_count_bonus",
+    "scopeKey": "character_minister_to_faction",
+    "name": "첩자 배치 가능 인원",
+    "scope": "(세력 지도자일 경우)"
+  },
+  {
+    "id": "3k_main_effect_force_army_campaign_recruitment_cost_cavalry_shock|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_force_army_campaign_recruitment_cost_cavalry_shock",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "충격 기병 고용 비용",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_unit_upkeep_fire_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_unit_upkeep_fire_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "충격 기병 유지비",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_fatigue_resistance_mod_fire_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_fatigue_resistance_mod_fire_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "충격 기병 피로 누적 속도",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_charge_bonus_abs_fire_units|character_minister_to_force_hostile_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_charge_bonus_abs_fire_units",
+    "scopeKey": "character_minister_to_force_hostile_factionwide",
+    "name": "충격 기병의 돌격 부가 효과",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_charge_bonus_abs_fire_units|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_charge_bonus_abs_fire_units",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "충격 기병의 돌격 부가 효과",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_charge_bonus_abs_fire_units|character_minister_to_character_factionwide",
+    "effectKey": "3k_main_effect_unit_stats_charge_bonus_abs_fire_units",
+    "scopeKey": "character_minister_to_character_factionwide",
+    "name": "충격 기병의 돌격 부가 효과",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_battle_movement_speed_fire_units|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_character_stat_mod_battle_movement_speed_fire_units",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "충격 기병의 속도",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_charge_bonus_abs_cavalry|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_unit_stats_charge_bonus_abs_cavalry",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "충격 및 근접 기병의 돌격 부가 효과",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_charge_bonus_abs_cavalry|character_to_force_own",
+    "effectKey": "3k_main_effect_unit_stats_charge_bonus_abs_cavalry",
+    "scopeKey": "character_to_force_own",
+    "name": "충격 및 근접 기병의 돌격 부가 효과",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_all_cavalry_stat_mod_charge_speed|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_all_cavalry_stat_mod_charge_speed",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "충격 및 근접 기병의 돌격 속도",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_replenishment_characters|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_replenishment_characters",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "충원",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_replenishment_faction|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_replenishment_faction",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "충원",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_replenishment_characters|character_to_force_own",
+    "effectKey": "3k_main_effect_replenishment_characters",
+    "scopeKey": "character_to_force_own",
+    "name": "충원",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_replenishment_characters|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_replenishment_characters",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "충원",
+    "scope": "(통솔 장수일 때)"
+  },
+  {
+    "id": "3k_main_skill_line_of_sight|character_to_character_own",
+    "effectKey": "3k_main_skill_line_of_sight",
+    "scopeKey": "character_to_character_own",
+    "name": "캠페인 시야",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_movement_range|character_minister_to_force_factionwide_unseen",
+    "effectKey": "3k_main_effect_force_all_campaign_movement_range",
+    "scopeKey": "character_minister_to_force_factionwide_unseen",
+    "name": "캠페인 지도상 이동 거리",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_movement_range|character_minister_to_force_factionwide",
+    "effectKey": "3k_main_effect_force_all_campaign_movement_range",
+    "scopeKey": "character_minister_to_force_factionwide",
+    "name": "캠페인 지도상 이동 거리",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_movement_range|character_to_force_own",
+    "effectKey": "3k_main_effect_force_all_campaign_movement_range",
+    "scopeKey": "character_to_force_own",
+    "name": "캠페인 지도상 이동 거리",
+    "scope": "(소속 군단)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_movement_range|character_to_force_own_when_commanding",
+    "effectKey": "3k_main_effect_force_all_campaign_movement_range",
+    "scopeKey": "character_to_force_own_when_commanding",
+    "name": "캠페인 지도상 이동 거리",
+    "scope": "(통솔할 때)"
+  },
+  {
+    "id": "3k_main_effect_force_all_campaign_movement_range|army_to_army_own",
+    "effectKey": "3k_main_effect_force_all_campaign_movement_range",
+    "scopeKey": "army_to_army_own",
+    "name": "캠페인 지도상 이동 거리",
+    "scope": "(해당 군대)"
+  },
+  {
+    "id": "3k_main_effect_character_governor_independence_mod|character_to_character_own",
+    "effectKey": "3k_main_effect_character_governor_independence_mod",
+    "scopeKey": "character_to_character_own",
+    "name": "태수의 독립 성향",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_unit_stats_fatigue_resistance_mod|character_to_force_own",
+    "effectKey": "3k_main_effect_unit_stats_fatigue_resistance_mod",
+    "scopeKey": "character_to_force_own",
+    "name": "피로 누적 속도",
+    "scope": "(아군)"
+  },
+  {
+    "id": "3k_main_effect_diplomacy_han_empire_mod|character_to_faction_unseen",
+    "effectKey": "3k_main_effect_diplomacy_han_empire_mod",
+    "scopeKey": "character_to_faction_unseen",
+    "name": "한나라 세력과의 관계",
+    "scope": "(세력 전체)"
+  },
+  {
+    "id": "3k_dlc05_effects_unit_stats_unit_upkeep_camp_crushers_formation_breakers|character_to_character_own_retinue",
+    "effectKey": "3k_dlc05_effects_unit_stats_unit_upkeep_camp_crushers_formation_breakers",
+    "scopeKey": "character_to_character_own_retinue",
+    "name": "함진영 및 비마대 부대 유지비",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_economy_gdp_mod_spice|character_minister_to_region_factionwide",
+    "effectKey": "3k_main_effect_economy_gdp_mod_spice",
+    "scopeKey": "character_minister_to_region_factionwide",
+    "name": "향신료 수입",
+    "scope": "(세력 지도자일 경우, 세력 전체)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_ammunition|character_to_character_own_retinue",
+    "effectKey": "3k_main_effect_character_stat_mod_ammunition",
+    "scopeKey": "character_to_character_own_retinue",
+    "name": "화살 및 탄환",
+    "scope": "(아군 수행원)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_ammunition|character_to_military_force_retinue_own",
+    "effectKey": "3k_main_effect_character_stat_mod_ammunition",
+    "scopeKey": "character_to_military_force_retinue_own",
+    "name": "화살 및 탄환",
+    "scope": "(자신의 수행원)"
+  },
+  {
+    "id": "3k_main_effect_character_stat_mod_ammunition|character_to_character_own",
+    "effectKey": "3k_main_effect_character_stat_mod_ammunition",
+    "scopeKey": "character_to_character_own",
+    "name": "화살 및 탄환",
+    "scope": "(해당 인물)"
+  },
+  {
+    "id": "3k_main_effect_character_num_lives|character_to_character_own",
+    "effectKey": "3k_main_effect_character_num_lives",
+    "scopeKey": "character_to_character_own",
+    "name": "회복력",
+    "scope": "(해당 인물)"
+  }
+]

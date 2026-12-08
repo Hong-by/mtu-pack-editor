@@ -131,7 +131,15 @@ function generatedTemplatePoolSearchText(character) {
   ].filter(Boolean).join(' ').toLowerCase();
 }
 
+function isNamedHistoricalRosterCharacter(character) {
+  const key = realTemplateKey(character);
+  return Boolean(key && /_template_historical_/.test(key)
+    && hasCharacterDetails(character)
+    && (character?.templateRow?.unique === true || (character?.rosterFactions || []).length));
+}
+
 function hasUsableCharacterLabel(character) {
+  if (isNamedHistoricalRosterCharacter(character)) return true;
   if (hasFactionRosterMetadata(character)) return true;
   const sheetHero = sheetHeroInfoForAny(
     character?.key,
@@ -191,6 +199,7 @@ function isLowQualityGeneratedCharacter(character) {
 }
 
 function isTemplateVariantPoolCharacter(character) {
+  if (isNamedHistoricalRosterCharacter(character)) return false;
   if (isKoreaRosterCharacter(character) && !hasKoreaUniquePortrait(character)) return true;
   if (usesSharedPuzzleModel(character)) return !hasKoreaUniquePortrait(character);
   if (hasFactionRosterMetadata(character) || hasUniqueImageSet(character)) return false;

@@ -306,7 +306,12 @@ function artImageKeysFromTargetAssets(imageAssets, fallbackPortraitToken = '', f
   const portraitPath = paths.find((path) => /\/composites\/large_panel\/norm\/(?:noanim|norm|normal)\.png$/i.test(path))
     || paths.find((path) => /\/stills\/halfbody_large\//i.test(path))
     || '';
-  const cardPath = paths.find((path) => /\/stills\/unitcards\//i.test(path)) || '';
+  const cardPaths = paths.filter((path) => /\/stills\/unitcards\//i.test(path));
+  // Auxiliary career/armour images may sort before the actual portrait.
+  // Keep the DB card aligned with the token used to create its face layers.
+  const cardPath = cardPaths.find((path) => imageFileStemFromPath(path) === fallbackCardToken)
+    || cardPaths.find((path) => !/(?:ancillary|ancilliary|ceo_career|\/EMPTY\.png$)/i.test(path))
+    || '';
   const portraitFolder = imageCharacterFolderFromPath(portraitPath) || fallbackPortraitToken;
   const cardStem = imageFileStemFromPath(cardPath) || fallbackCardToken;
   return compactObject({

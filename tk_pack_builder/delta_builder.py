@@ -317,6 +317,8 @@ def build_delta_pack(
     require_clean_references(recipe)
     from .title_registry import validate_recipe_titles
     validate_recipe_titles(recipe)
+    from .custom_traits import normalize_traits, validate_trait_assignments, compile_traits
+    custom_traits = validate_trait_assignments(recipe, normalize_traits(recipe.raw.get("customTraits", [])))
     for reference_path in reference_paths or []:
         if reference_path.is_file():
             require_clean_pack(reference_path)
@@ -423,6 +425,7 @@ def build_delta_pack(
         processed_clones.extend(work_recipe.character_clones)
         processed_patches.extend(work_recipe.character_patches)
 
+    _sync_goguryeo_saved_skill_nodes(rows_by_table)
     active_pack_paths = ordered_active_ccd_pack_paths(
         Path(session.pack_path),
         reference_paths or [],
@@ -447,6 +450,19 @@ def build_delta_pack(
     )
     dedicated_armour_pool = None
     dedicated_armour_ccd_path = None
+    if custom_traits:
+        from .custom_traits import resolve_trait_source
+        from .source_profiles import current as current_source_profile
+        effective = resolve_trait_source(active_pack_paths, current_source_profile())
+        if effective is None:
+            raise ValueError("커스텀 특성을 등록할 현재 모드 구성의 CEO 데이터를 찾지 못했습니다.")
+        index = read_pfh_index(effective.pack_path)
+        source_ccd = read_entry_bytes(effective.pack_path, find_entry(index, CCD_PACK_PATH))
+        compiled, trait_loc = compile_traits(source_ccd, custom_traits)
+        loc_rows.update(trait_loc)
+        TEMP_DEDICATED_ARMOUR_CCD_ROOT.mkdir(parents=True, exist_ok=True)
+        dedicated_armour_ccd_path = TEMP_DEDICATED_ARMOUR_CCD_ROOT / (hashlib.sha256(compiled).hexdigest()+".ccd")
+        dedicated_armour_ccd_path.write_bytes(compiled)
     diagnostic_warnings = [
         *_clone_image_asset_target_warnings(processed_clones),
         *_image_asset_path_warnings([*processed_clones, *processed_patches]),
@@ -1417,6 +1433,12 @@ def _add_hidden_armour_bonus_skill(
 
     hidden_node = {
         **source_nodes[0],
+        # The generated node belongs to its own per-mode set. Do not inherit
+        # an unrelated donor node's campaign, faction or mode restrictions.
+        "game_mode": "",
+        "campaign_key": "",
+        "faction_key": "",
+        "subculture": "",
         "key": node_key,
         "character_skill_node_set_key": clone.new_set_key,
         "character_skill_key": skill_key,
@@ -1557,11 +1579,12 @@ def _collect_character_patch_rows(
             existing_template = _find_delta_row(rows_by_table, "key", target_template_key, template_table)
             template = dict(existing_template or source_template_row)
             for column, value in patch.template_overrides.items():
+                # Existing characters keep their original identity, including legacy recipes.
+                if column in {"forename", "family_name", "clan_name", "other_name"}:
+                    continue
                 if template.get(column) != value:
                     template[column] = value
                     changed += 1
-            if _apply_character_patch_name(session, source_dbs, rows_by_table, template, patch, loc_rows):
-                changed += 1
             _upsert_delta_row(
                 rows_by_table,
                 template_table,
@@ -1579,7 +1602,7 @@ def _collect_character_patch_rows(
                     table_names,
                     source_dbs,
                     rows_by_table,
-                    source_art_set_id,
+                    patch.art_set_source_id or source_art_set_id,
                     art_set_id,
                     art_set_overrides,
                     art_overrides,
@@ -1687,6 +1710,7 @@ def _collect_character_patch_rows(
                 source_dbs,
                 patched.get("initial_ceos"),
                 patch.template_key,
+                preserve_generic=bool(patch.art_set_source_id),
             )
             if resolved_initial_ceo and patched.get("initial_ceos") != resolved_initial_ceo:
                 patched["initial_ceos"] = resolved_initial_ceo
@@ -1713,67 +1737,22 @@ def _collect_character_patch_rows(
     return changed
 
 
-def _apply_character_patch_name(
-    session: RpfmPackSession,
-    source_dbs: dict[str, dict[str, Any]],
-    rows_by_table: dict[str, list[dict[str, Any]]],
-    template: dict[str, Any],
-    patch: CharacterPatch,
-    loc_rows: dict[str, str],
-) -> bool:
-    display_name = str(patch.display_name or "").strip()
-    if not display_name:
-        return False
-    name_column, current_name_id = _active_template_name_column(template)
-    seed = f"{patch.template_key}:{display_name}".encode("utf-8")
-    name_id = 2_000_000_000 + (zlib.crc32(seed) % 100_000_000)
-    used_name_ids = _used_name_ids(session, source_dbs)
-    while str(name_id) in used_name_ids or f"names_name_{name_id}" in loc_rows:
-        name_id += 1
-    source_name, names_table = _find_source_name_row(session, source_dbs, current_name_id)
-    if source_name and names_table:
-        name_row = {
-            **source_name,
-            "id": str(name_id),
-            "frequency": 1,
-        }
-        _bind_private_name_group(session, source_dbs, rows_by_table, name_row, name_column)
-        _upsert_delta_row(rows_by_table, names_table, "id", _clean_source_row(name_row))
-    _set_template_single_name(template, name_column, name_id)
-    loc_rows[f"names_name_{name_id}"] = display_name
-    loc_rows[f"names_alt_name_{name_id}"] = display_name
-    return True
+def _apply_clone_name_culture(name_row, culture, available_names):
+    """Use the real cultural name pool, as verified in new Goguryeo saves.
 
-
-def _bind_private_name_group(session, source_dbs, rows_by_table, name_row, name_column):
-    """Keep explicit custom names visible across bundled faction name groups.
-
-    Zero-weight private pools cannot feed names into random character creation.
-    Existing cultural pools and their probabilities are never rewritten.
+    Legacy recipes inherit the donor name group. Do not invent zero-weight
+    private groups: those did not make fixed names visible in Korea.
     """
-    families = ('names_groups', 'name_orders', 'faction_to_name_groups')
-    paths = {family: next((p for p in session.list_tables()
-                          if f'/{family}_tables/' in p), None) for family in families}
-    if not all(paths.values()):
-        return  # Older/base bundles retain their existing naming behaviour.
-    rows = {family: _read_rows(session, path, source_dbs) for family, path in paths.items()}
-    group = int(name_row['id'])
-    used = {int(r['key']) for r in rows['names_groups']}
-    used.update(int(r['key']) for r in rows_by_table.get(paths['names_groups'], []))
-    while group in used:
-        group += 1
-    name_row['names_group'] = group
-    name_row['frequency'] = 0
-    _upsert_delta_row(rows_by_table, paths['names_groups'], 'key', {'key': group})
-    _upsert_delta_row(rows_by_table, paths['name_orders'],
-                      lambda r: (r['name_group'], r['order'], r['type'], r['optional_language']),
-                      {'name_group': group, 'order': 0,
-                       'type': 'other' if name_column == 'other_name' else name_column,
-                       'optional_language': ''})
-    for faction in sorted({r['faction'] for r in rows['faction_to_name_groups']}):
-        _upsert_delta_row(rows_by_table, paths['faction_to_name_groups'],
-                          lambda r: (r['faction'], r['name_group']),
-                          {'faction': faction, 'name_group': group, 'probability': 0})
+    if culture is None:
+        return
+    groups = {"han": 221, "korea": 342318990}
+    if culture not in groups:
+        raise ValueError(f"지원하지 않는 이름 문화권: {culture}")
+    group = groups[culture]
+    if not any(str(row.get("names_group")) == str(group) for row in available_names):
+        raise ValueError(f"이름 문화권 {culture}의 데이터가 없습니다. 해당 모드 구성을 적용하세요.")
+    name_row["names_group"] = group
+    name_row["frequency"] = 1
 
 
 def _used_name_ids(
@@ -2140,7 +2119,7 @@ def _collect_character_clone_rows(
                 "id": str(name_id),
                 "frequency": 1,
             }
-            _bind_private_name_group(session, source_dbs, rows_by_table, name_row, name_column)
+            _apply_clone_name_culture(name_row, clone.name_culture, names)
             _upsert_delta_row(rows_by_table, target_names_table, "id", _clean_source_row(name_row))
             names.append(name_row)
             _set_template_single_name(new_template, name_column, name_id)
@@ -2706,14 +2685,10 @@ def _generic_image_alias_assets(
         marker = "/composites/"
         if marker in target:
             suffix = target.split(marker, 1)[1]
-            if suffix in {
-                "large_panel/angry/angry.png",
-                "large_panel/happy/happy.png",
-                "large_panel/norm/norm.png",
-                "small_panel/angry/angry.png",
-                "small_panel/happy/happy.png",
-                "small_panel/norm/norm.png",
-            }:
+            if re.fullmatch(
+                r"(?:large_panel|small_panel)/(?:angry|happy|norm)/(?:angry|happy|norm|normal|noanim)\.png",
+                suffix,
+            ):
                 by_suffix[f"composites/{suffix}"] = asset
         marker = "/stills/"
         if marker in target:
@@ -4470,6 +4445,39 @@ def _copy_effect_bonus_value_dependencies(
     _copy_unit_ability_dependencies(tables, table_names, rows_by_table, ability_keys)
 
 
+def _sync_goguryeo_saved_skill_nodes(rows_by_table):
+    """Keep the two approved, character-specific legacy trees usable in saves.
+
+    Shared generic trees are deliberately excluded. Preserve node identities,
+    links, creation points and ownership; copy only explicit skill replacements.
+    """
+    pairs = {
+        'ironic_skillset_korea_general_earth_go_yeonu': 'hby_skillset_romance_ironic_template_historical_go_yeonu_ironic_hero_earth_',
+        'ironic_skillset_korea_minister_fire_gogukcheon': 'hby_skillset_romance_ironic_template_historical_gogukcheon_hero_fire_',
+    }
+    rows = [r for path, entries in rows_by_table.items()
+            if '/character_skill_nodes_tables/' in path for r in entries]
+    changes = []
+    for legacy, prefix in pairs.items():
+        sets = {r.get('character_skill_node_set_key', '') for r in rows
+                if str(r.get('character_skill_node_set_key', '')).startswith(prefix)}
+        if len(sets) != 1:
+            continue
+        new_set = next(iter(sets))
+        replacement = {r['key'][len(new_set)+1:]: r['character_skill_key'] for r in rows
+                       if r.get('character_skill_node_set_key') == new_set
+                       and r.get('key', '').startswith(new_set + '_')}
+        for row in rows:
+            if row.get('character_skill_node_set_key') != legacy:
+                continue
+            suffix = row.get('key', '')[len(legacy)+1:]
+            skill = replacement.get(suffix)
+            if skill and skill != row.get('character_skill_key'):
+                changes.append({'node': row['key'], 'before': row['character_skill_key'], 'after': skill})
+                row['character_skill_key'] = skill
+    return changes
+
+
 def _skill_node_clone_key(source_set_key: str, new_set_key: str, source_node_key: str) -> str:
     if source_set_key == new_set_key:
         return source_node_key
@@ -5984,6 +5992,52 @@ def _default_loc_template_cell(field_name: str) -> dict[str, Any]:
     return {"StringU8": ""}
 
 
+def _patch_portrait_alias_assets(item: Any) -> list[dict[str, str]]:
+    """Keep replacement portraits available to generic armour compositing.
+
+    Existing characters retain their saved equipment. Both the fallback and
+    equipment display names must resolve inside the isolated portrait folder.
+    """
+    assets = list(item.image_assets or [])
+    art = getattr(item, "art_overrides", None) or {}
+    if not isinstance(item, CharacterPatch) or not assets or not art.get("portrait") or not art.get("card"):
+        return assets
+    if art.get("fallback_composite_display") != "EMPTY":
+        return assets
+    card = str(art["card"])
+    primary = [a for a in assets if (
+        "/composites/" in (a.get("targetPath") or "")
+        or (a.get("targetPath") or "").endswith("/" + card + ".png")
+    )]
+    displays = {"EMPTY"}
+    element = str((item.template_overrides or {}).get("subtype") or item.template_key).rsplit("_", 1)[-1]
+    for catalog in (GENERIC_MALE_COMPATIBILITY, GENERIC_FEMALE_COMPATIBILITY):
+        for key, config in catalog.items():
+            if element in catalog and key != element:
+                continue
+            for display in config["armour_displays"]:
+                displays.update((display, display + "_male", display + "_female"))
+    existing = {a.get("targetPath") or a.get("path") for a in assets}
+    expanded = assets + [a for a in _generic_image_alias_assets(primary, tuple(sorted(displays)))
+                         if (a.get("targetPath") or a.get("path")) not in existing]
+    # CardImage uses CEO *display* keys (e.g. medium_iron_partial_common_shared),
+    # not the equipment DB keys in GENERIC_*_COMPATIBILITY. Saved equipment can
+    # still request these even when the replacement supplies a complete face.
+    # Preserve existing art; fill only missing still overlays with the audited
+    # transparent KRC layers. Do not alter composites or EMPTY assets here.
+    layer_root = Path(__file__).resolve().parent / "data" / "portrait_armour_layers"
+    manifest = json.loads((layer_root / "manifest.json").read_text(encoding="utf-8"))
+    portrait_root = "ui/characters/" + str(art["portrait"]).strip("/")
+    existing = {_normalize_pack_path(a.get("targetPath") or a.get("path") or "").lower()
+                for a in expanded}
+    for suffix, blob in manifest["layers"].items():
+        target = portrait_root + "/" + suffix
+        if target.lower() not in existing:
+            expanded.append({"sourcePath": str(layer_root), "path": blob, "targetPath": target})
+            existing.add(target.lower())
+    return expanded
+
+
 def _copy_image_assets(
     session: RpfmPackSession,
     target_key: str,
@@ -5993,7 +6047,7 @@ def _copy_image_assets(
     assets_by_source: dict[str, set[str]] = {}
     retargeted_assets: list[tuple[str, str, str]] = []
     for item in items:
-        for asset in item.image_assets or []:
+        for asset in _patch_portrait_alias_assets(item):
             packed_path = _normalize_pack_path(asset.get("path", ""))
             if not packed_path:
                 continue
@@ -6257,7 +6311,17 @@ def _write_equipment_independent_model_assets(
                 f"{source_definition_path}"
             )
 
+        from .isolated_models import isolate_luji_definition
+
+        fixed_text, private_assets = isolate_luji_definition(fixed_definition, fixed_text)
         TEMP_MODEL_ASSET_ROOT.mkdir(parents=True, exist_ok=True)
+        for packed_path, payload in private_assets.items():
+            if {"File": packed_path} in destination_paths:
+                continue
+            asset_path = TEMP_MODEL_ASSET_ROOT / Path(packed_path).name
+            asset_path.write_bytes(payload)
+            source_paths.append(str(asset_path))
+            destination_paths.append({"File": packed_path})
         local_path = TEMP_MODEL_ASSET_ROOT / f"{fixed_definition}.variantmeshdefinition"
         local_path.write_text(fixed_text, encoding="utf-8", newline="\n")
         source_paths.append(str(local_path))
@@ -6665,7 +6729,7 @@ def _png_chunk(chunk_type: bytes, payload: bytes) -> bytes:
 def _find_extracted_asset(packed_path: str, source_path: str | None = None) -> Path | None:
     normalized = _normalize_pack_path(packed_path)
     parts = [part for part in normalized.split("/") if part]
-    if not parts or not EXTRACTED_ASSET_ROOT.is_dir():
+    if not parts:
         return None
     if source_path:
         source_root = Path(source_path)
@@ -6674,6 +6738,8 @@ def _find_extracted_asset(packed_path: str, source_path: str | None = None) -> P
                 candidate = source_root.joinpath(*candidate_parts)
                 if candidate.is_file():
                     return candidate
+    if not EXTRACTED_ASSET_ROOT.is_dir():
+        return None
     core_candidate = EXTRACTED_ASSET_ROOT / CORE_ASSET_SOURCE_ID
     if core_candidate.is_dir():
         for candidate_parts in _image_asset_candidate_parts(parts):

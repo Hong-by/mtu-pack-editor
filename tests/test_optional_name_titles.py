@@ -1,8 +1,9 @@
 import json
 import unittest
 
-from tk_pack_builder.delta_builder import _bind_private_name_group, _db_with_rows, _decoded_rows_from_db
+from tk_pack_builder.delta_builder import _collect_character_patch_rows, _db_with_rows, _decoded_rows_from_db
 from tk_pack_builder.internal_materials import MaterialPackSession
+from tk_pack_builder.recipe import CharacterPatch
 from tk_pack_builder.source_profiles import using, directory
 
 
@@ -25,18 +26,23 @@ class OptionalNameTitlesTest(unittest.TestCase):
             self.assertEqual(effects['3k_main_effect_character_attribute_instinct_mod']['value'], 20)
             self.assertEqual(effects['3k_main_effect_force_all_campaign_recruitment_cost_all']['value'], -10)
 
-    def test_private_name_pool_covers_goguryeo_without_overwriting_cultural_pools(self):
+    def test_existing_gouru_name_survives_legacy_name_and_raw_name_overrides(self):
         with using('190-korea'):
             session = MaterialPackSession.open(directory() / 'materials.v015.json')
-            source, output = {}, {}
-            name = {'id': '2071331077', 'names_group': 221, 'frequency': 1}
-            _bind_private_name_group(session, source, output, name, 'forename')
-            self.assertNotEqual(name['names_group'], 221)
-            self.assertEqual(name['frequency'], 0)
-            mappings = next(rows for path, rows in output.items() if '/faction_to_name_groups_tables/' in path)
-            self.assertTrue(any(r['faction'] == 'ironic_faction_goguryeo' for r in mappings))
-            self.assertTrue(all(r['name_group'] == name['names_group'] and r['probability'] == 0 for r in mappings))
-            self.assertTrue(all(path in source for path in output))
+            output, loc = {}, {}
+            key = 'ironic_template_historical_go_uru_ironic_hero_earth'
+            _collect_character_patch_rows(session, [CharacterPatch(
+                template_key=key, display_name='Changed legacy name',
+                template_overrides={'forename': 999, 'family_name': 999},
+                detail_overrides={},
+            )], {}, output, loc)
+            row = next(r for path, rows in output.items()
+                       if '/character_generation_templates_tables/' in path
+                       for r in rows if r['key'] == key)
+            self.assertEqual(row['forename'], 7654352)
+            self.assertEqual(row['family_name'], 7654341)
+            self.assertFalse(any('/names' in p or '/name_orders_' in p or '/faction_to_name_groups_' in p for p in output))
+            self.assertEqual(loc, {})
 
 
 if __name__ == '__main__':

@@ -1,0 +1,52 @@
+<material>
+  <name>lady_sun_body_weighted4_alpha_off.xml</name>
+  <shader>shaders/weighted4_character_alpha.xml.shader</shader>
+  <sort_override>255</sort_override>
+  <textures>
+    <texture>
+      <slot version="2">s_xml_base_colour</slot>
+      <source>variantmeshes/hby_isolated_luji_v1/b5a49944786709c43043.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_dirt_map</slot>
+      <source>commontextures/default_decaldirtmap.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_mask</slot>
+      <source>commontextures/default_black.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_normal</slot>
+      <source>variantmeshes/hby_isolated_luji_v1/3547d97bd92e24679e90.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_surface_map</slot>
+      <source>variantmeshes/hby_isolated_luji_v1/f5e1669ead19c14cb2f1.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_dither</slot>
+      <source>commontextures/dither.dds</source>
+    </texture>
+    <texture>
+      <slot version="2">s_xml_dither</slot>
+      <source>commontextures/dither.dds</source>
+    </texture>
+  </textures>
+  <params>
+    <param>
+      <name>dirt_colour</name>
+      <type>float3</type>
+      <value>15.3,10.2,2.55</value>
+    </param>
+    <param>
+      <name>dirt_metalness</name>
+      <type>float</type>
+      <value>0.4</value>
+    </param>
+    <param>
+      <name>dirt_roughness</name>
+      <type>float</type>
+      <value>0.95</value>
+    </param>
+  </params>
+</material>

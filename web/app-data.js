@@ -71,6 +71,8 @@ const KOREAN_CHARACTER_TOKEN_MAP = {
   zhang_yan: '장연', zhao_yun: '조운', zhou_yu: '주유', zhuge_liang: '제갈량',
   gogukcheon: '고남무', go_gyesu: '고계수', go_baekgo: '고백고', go_balgi: '고발기',
   go_yeonu: '고연우', go_su: '고수', eul_paso: '을파소',
+  gwan_yu: '관유', ma_ryeong_gi: '마령기', baek_gi: '백기', mun_chae_hui: '문채희', baek_ryeon: '백련',
+  i_seol: '이설', cheong_ha: '청하',
   go_yeon_hwa: '고연화', geum_ryeong: '금령', no_ri_ko: '노리코',
   seol_hwa: '설화', so_ma: '소마', yeon_jiwoo: '연지우',
   yu_hyerin: '유혜린', yun_i_seo: '윤이서', chae_rin: '채린', hwa_ryeong: '화령',

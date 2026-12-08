@@ -25,6 +25,48 @@
   --metal-bg: #f0f2dc;
 }
 
+/* Custom traits share the editor's green, compact card design. */
+.custom-traits-panel { min-width:0; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--panel-soft); }
+.custom-traits-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+.custom-traits-heading h3 { margin:0; font-size:15px; color:var(--ink); }
+.custom-traits-heading p { margin:5px 0 0; font-size:12px; color:var(--muted); line-height:1.5; }
+.trait-create-btn,.trait-secondary-btn,.trait-remove-btn { font:inherit; cursor:pointer; border:1px solid var(--line-strong); border-radius:8px; padding:8px 12px; min-height:36px; background:white; color:var(--accent); font-size:13px; font-weight:700; white-space:nowrap; }
+.trait-create-btn { background:var(--accent-soft); border-color:#b8d5c8; }
+.trait-create-btn:hover,.trait-secondary-btn:hover { background:#dbece3; }
+.custom-traits-list { display:grid; gap:8px; }
+.trait-empty { margin:0; padding:16px; border:1px dashed var(--line-strong); border-radius:8px; color:var(--muted); background:white; text-align:center; font-size:13px; line-height:1.7; }
+.custom-trait-card { display:flex; align-items:center; gap:12px; padding:12px; border:1px solid var(--line); border-radius:9px; background:white; }
+.custom-trait-card.is-selected { border-color:#8bbba9; background:var(--accent-soft); }
+.custom-trait-card > label { display:flex !important; flex:1; min-width:0; align-items:center; gap:10px; margin:0; cursor:pointer; }
+.custom-trait-card input[type=checkbox] { flex:none; width:18px; height:18px; min-height:0; margin:0; accent-color:var(--accent); }
+.trait-card-text { display:grid; gap:4px; min-width:0; }
+.trait-card-text strong { font-size:14px; color:var(--ink); overflow-wrap:anywhere; }
+.trait-card-text small { font-size:12px; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; font-weight:400; }
+#customTraitDialog { width:min(760px,calc(100vw - 32px)); max-height:90vh; overflow:auto; border-radius:14px; }
+.trait-dialog-heading { padding:22px 24px 18px; border-bottom:1px solid var(--line); background:var(--panel-soft); }
+.trait-dialog-heading h2 { margin:0; font-size:21px; }
+.trait-dialog-heading p { margin:7px 0 0; font-size:13px; color:var(--muted); }
+.trait-dialog-body { display:grid; gap:16px; padding:24px; }
+#customTraitForm label { display:grid; gap:7px; font-size:13px; font-weight:700; color:var(--muted); min-width:0; }
+#customTraitForm input,#customTraitForm select,#customTraitForm textarea { width:100%; min-width:0; border:1px solid var(--line-strong); border-radius:8px; padding:10px 12px; background:white; color:var(--ink); font:inherit; font-size:14px; }
+#customTraitForm textarea { height:76px; min-height:60px; resize:vertical; }
+.trait-optional { display:none; }
+.trait-effect-builder { display:grid; gap:12px; padding:16px; border:1px solid var(--line); border-radius:10px; background:var(--panel-soft); }
+.trait-effect-builder h3,.trait-effects-title { margin:0; font-size:14px; }
+.trait-effect-inputs { display:grid; grid-template-columns:minmax(0,1fr) 90px auto; gap:10px; align-items:end; }
+#customTraitEffects { display:grid; gap:8px; }
+.trait-effect-row { display:flex; align-items:center; gap:14px; margin:0; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+.trait-effect-row .trait-card-text { flex:1; }
+.trait-effect-value { color:var(--accent); font-size:16px; font-variant-numeric:tabular-nums; }
+.trait-remove-btn { color:var(--danger); font-weight:500; border-color:transparent; padding:6px 8px; }
+.trait-remove-btn:hover { background:#fff0ec; }
+.trait-help { font-size:12px; line-height:1.7; color:var(--muted); margin:0; }
+#customTraitError { margin:0; color:var(--danger); font-size:13px; }
+#customTraitError:empty { display:none; }
+.trait-dialog-actions { position:sticky; bottom:0; display:flex; justify-content:flex-end; gap:10px; padding:16px 24px; border-top:1px solid var(--line); background:white; }
+.custom-traits-panel button:focus-visible,#customTraitForm :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:520px) { .trait-dialog-body { padding:16px; } .trait-effect-inputs { grid-template-columns:minmax(0,1fr) 80px; } .trait-effect-inputs > label:first-child { grid-column:1 / -1; } .trait-dialog-heading { padding:18px 16px; } .custom-trait-card { gap:8px; } }
+
 * {
   box-sizing: border-box;
 }
@@ -2191,3 +2233,15 @@ body { display: flex; flex-direction: column; }
   .work-panel { height: 85vh; min-height: 600px; }
   .source-profile-panel #sourceProfileStatus { margin-left: 0; }
 }
+
+.skill-node[draggable="true"] { cursor: grab; }
+.skill-node.skill-dragging { opacity: .45; cursor: grabbing; }
+.skill-node.skill-drop-target { outline: 3px solid #b18424; outline-offset: 2px; }
+.skill-node.skill-start-node {
+  border-color: #73ffd0;
+  box-shadow: inset 0 0 0 3px #12634b, 0 0 0 3px #73ffd0;
+}
+.skill-node.skill-start-node.active {
+  box-shadow: inset 0 0 0 3px #12634b, 0 0 0 3px #73ffd0, 0 0 0 6px var(--gold);
+}
+

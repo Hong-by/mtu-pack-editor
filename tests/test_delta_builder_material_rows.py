@@ -352,6 +352,8 @@ class DeltaBuilderMaterialRowsTest(unittest.TestCase):
         )
         self.assertTrue(all(not row["visible_in_ui"] for row in hidden_nodes))
         self.assertTrue(all(row["points_on_creation"] == 1 for row in hidden_nodes))
+        self.assertTrue(all(row["game_mode"] == "" for row in hidden_nodes))
+        self.assertTrue(all(row["campaign_key"] == "" for row in hidden_nodes))
         skill_by_node_set = {
             str(row["character_skill_node_set_key"]): str(row["character_skill_key"])
             for row in hidden_nodes
@@ -1000,7 +1002,7 @@ class DeltaBuilderMaterialRowsTest(unittest.TestCase):
         self.assertEqual(db["table"]["table_data"][0][2], "new_a/")
         self.assertEqual(db["table"]["table_data"][1][2], "old_b/")
 
-    def test_character_patch_name_uses_existing_name_group(self) -> None:
+    def test_character_patch_keeps_original_name_with_legacy_display_name(self) -> None:
         payload = {
             "tables": {
                 "db/character_generation_templates_tables/_mtu_fixture_leader_fix": {
@@ -1053,13 +1055,12 @@ class DeltaBuilderMaterialRowsTest(unittest.TestCase):
             loc_rows,
         )
 
-        names = rows_by_table["db/names_tables/_mtu_fixture_unique_names_two"]
-        self.assertEqual(names[0]["names_group"], 342318990)
-        self.assertEqual(names[0]["type"], 0)
-        self.assertEqual(names[0]["gender"], 0)
-        self.assertEqual(loc_rows[f"names_name_{names[0]['id']}"], "고남무")
+        template = rows_by_table["db/character_generation_templates_tables/_mtu_fixture_leader_fix"][0]
+        self.assertEqual(template["forename"], "7654410")
+        self.assertFalse(any("/names" in path or "faction_to_name_groups" in path for path in rows_by_table))
+        self.assertEqual(loc_rows, {})
 
-    def test_character_patch_name_id_avoids_existing_ids(self) -> None:
+    def test_character_patch_does_not_allocate_name_ids(self) -> None:
         template_key = "3k_mtu_template_historical_go_gyesu_hero_wood"
         display_name = "고계수"
         colliding_id = str(2_000_000_000 + (zlib.crc32(f"{template_key}:{display_name}".encode("utf-8")) % 100_000_000))
@@ -1116,7 +1117,8 @@ class DeltaBuilderMaterialRowsTest(unittest.TestCase):
 
         template = rows_by_table["db/character_generation_templates_tables/_mtu_fixture"][0]
         self.assertNotEqual(str(template["forename"]), colliding_id)
-        self.assertEqual(loc_rows[f"names_name_{template['forename']}"], display_name)
+        self.assertEqual(str(template["forename"]), "7654410")
+        self.assertEqual(loc_rows, {})
 
     def test_mixed_many_character_patches_and_clones_stay_isolated(self) -> None:
         payload = {
@@ -1295,7 +1297,7 @@ class DeltaBuilderMaterialRowsTest(unittest.TestCase):
             ),
         ]
 
-        self.assertEqual(_collect_character_patch_rows(session, patches, source_dbs, rows_by_table, loc_rows), 2)
+        self.assertEqual(_collect_character_patch_rows(session, patches, source_dbs, rows_by_table, loc_rows), 0)
         self.assertEqual(_collect_character_clone_rows(session, clones, source_dbs, rows_by_table, loc_rows), 2)
         _collect_character_dependency_rows(
             session,
@@ -1317,7 +1319,10 @@ class DeltaBuilderMaterialRowsTest(unittest.TestCase):
         self.assertIs(template_rows["hby_template_b"]["can_be_born"], False)
         forenames = {str(row["forename"]) for row in template_rows.values()}
         self.assertEqual(len(forenames), 4)
-        self.assertTrue(all(f"names_name_{name_id}" in loc_rows for name_id in forenames))
+        for key in ("hby_template_a", "hby_template_b"):
+            self.assertIn(f"names_name_{template_rows[key]['forename']}", loc_rows)
+        for key in ("patch_template_a", "patch_template_b"):
+            self.assertNotIn(f"names_name_{template_rows[key]['forename']}", loc_rows)
 
         detail_rows = [
             row
@@ -6530,7 +6535,9 @@ class DeltaBuilderMaterialRowsTest(unittest.TestCase):
 
         template = rows_by_table["db/character_generation_templates_tables/_mtu_characters"][0]
         self.assertEqual(template["art_set_override"], "source_art")
-        self.assertIn("db/names_tables/data__", rows_by_table)
+        self.assertNotIn("db/names_tables/data__", rows_by_table)
+        self.assertEqual(template["forename"], "1")
+        self.assertEqual(loc_rows, {})
         art = rows_by_table["db/campaign_character_arts_tables/_mtu_characters"][0]
         self.assertEqual(art["art_set_id"], "source_art")
         self.assertEqual(art["portrait"], "source_image/")

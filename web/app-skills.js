@@ -186,6 +186,28 @@ function skillTreeSnapshot(prefix) {
   };
 }
 
+function swapSkillNodes(prefix, sourceKey, targetKey, setKey = selectedSkillSetKey(prefix)) {
+  if (!SKILL_TREE_EDITING_ENABLED || setKey !== selectedSkillSetKey(prefix) || sourceKey === targetKey) return false;
+  const nodes = dedupeSkillTreeNodes(skillTreeBySet(setKey)?.nodes || []);
+  const source = nodes.find(node => node.key === sourceKey);
+  const target = nodes.find(node => node.key === targetKey);
+  if (!source || !target) return false;
+  const draft = skillTreeDraft(prefix, setKey);
+  const sourceSkill = draft.replacements[sourceKey] || source.skillKey;
+  const targetSkill = draft.replacements[targetKey] || target.skillKey;
+  for (const [node, skill] of [[source, targetSkill], [target, sourceSkill]]) {
+    if (skill === node.skillKey) delete draft.replacements[node.key];
+    else draft.replacements[node.key] = skill;
+  }
+  state.activeSkillNode = {prefix, nodeKey: targetKey};
+  return true;
+}
+
+function skillStartingPoints(node) {
+  const value = Number(node?.row?.points_on_creation);
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
 function skillInfo(skillKey) {
   return enrichedSkillInfo(skillKey);
 }
@@ -300,7 +322,8 @@ function renderSkillTreeEditor(prefix) {
     <div class="skill-tree-head">
       <div>
         <strong>${escapeHtml(skillTreeOwnerName(prefix))} 낭만 스킬트리</strong>
-        <span>${nodes.length}개 노드 · 노드를 선택해 교체할 수 있습니다.</span>
+        <span>${nodes.length}개 노드 · 클릭하여 교체하거나 다른 노드로 끌어 놓아 두 스킬의 위치를 바꾸세요.</span>
+        <span>밝은 민트색 이중 테두리는 시작 노드입니다(DB 초기 부여 포인트 기준). 선행 조건과 시작 위치는 자리에 유지됩니다.</span>
       </div>
       ${SKILL_TREE_EDITING_ENABLED ? `<button type="button" class="ghost-btn mini" data-skill-reset="${prefix}">초기화</button>` : ''}
     </div>
@@ -314,11 +337,11 @@ function renderSkillTreeEditor(prefix) {
         const element = info.element || 'none';
         return `
           <${SKILL_TREE_EDITING_ENABLED ? 'button' : 'div'}
-            ${SKILL_TREE_EDITING_ENABLED ? 'type="button"' : 'role="listitem"'}
-            class="skill-node element-${element} ${node.key === activeNode?.key ? 'active' : ''} ${replaced ? 'changed' : ''}"
+            ${SKILL_TREE_EDITING_ENABLED ? `type="button" draggable="true" data-skill-set="${escapeHtml(setKey)}"` : 'role="listitem"'}
+            class="skill-node element-${element} ${node.key === activeNode?.key ? 'active' : ''} ${replaced ? 'changed' : ''} ${skillStartingPoints(node) ? 'skill-start-node' : ''}"
             ${SKILL_TREE_EDITING_ENABLED ? `data-skill-node="${escapeHtml(node.key)}" data-skill-prefix="${prefix}"` : ''}
             style="grid-column:${x};grid-row:${y}"
-            title="${escapeHtml(`${info.name}\n${skillEffectText(info)}`)}"
+            title="${escapeHtml(`${info.name}${skillStartingPoints(node) ? `\n시작 노드 · 초기 ${skillStartingPoints(node)}포인트` : ''}\n${skillEffectText(info)}`)}"
           >
             ${skillSourceBadgeMarkup(info)}
             <b>${escapeHtml(info.name)}${replaced ? ' *' : ''}</b>

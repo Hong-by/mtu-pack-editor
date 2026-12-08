@@ -36,12 +36,15 @@ def require_known_title(value):
     if value and (value not in registry()['ceoKeys'] or '_ceo_career_' not in value or value in registry()['excludedTitleKeys']):
         raise ValueError(f'내장 바닐라·MTU 자료에서 확인되지 않은 칭호입니다: {value}. 칭호를 다시 선택하세요.')
 
-def validate_recipe_titles(recipe):
+def validate_recipe_titles(recipe, custom_title_keys=None):
+    from .custom_traits import normalize_traits
+    custom_title_keys = set(custom_title_keys or ()) | {t['key'] for t in normalize_traits(recipe.raw.get('customTraits', [])) if t.get('kind') == 'title'}
     for item in [*recipe.character_clones, *recipe.character_patches]:
-        require_known_title(item.title_ceo_key)
+        if item.title_ceo_key not in custom_title_keys:
+            require_known_title(item.title_ceo_key)
         for key in item.removable_title_ceo_keys:
             require_known_title(key)
     if recipe.work_items:
         from .recipe import recipe_from_dict
         for work in recipe.work_items:
-            validate_recipe_titles(recipe_from_dict(work.get('recipe') or {}))
+            validate_recipe_titles(recipe_from_dict(work.get('recipe') or {}), custom_title_keys)

@@ -44,8 +44,11 @@ function normalizePackCharacter(item, summary) {
   const imageNameFallback = isImageOnly
     ? (artSet?.label || item.portrait || item.card || item.artSet || item.key)
     : item.key;
-  const localizedName = item.label || item.displayName || '';
-  const usableLocalizedName = hasHangul(localizedName) || (!sheetHero?.kr && isKoreaRosterCharacter(item) && /[\u3400-\u9fff]/.test(localizedName));
+  const rawLocalizedName = item.label || item.displayName || '';
+  const historicalNames = {'左可慮':'좌가려', '於卑留':'어비류', '高駮位居':'고박위거'};
+  const localizedName = isNamedHistoricalRosterCharacter(item)
+    ? (historicalNames[rawLocalizedName] || rawLocalizedName) : rawLocalizedName;
+  const usableLocalizedName = hasHangul(localizedName) || ((!sheetHero?.kr || isLowInformationGeneratedName(sheetHero.kr)) && isKoreaRosterCharacter(item) && /[\u3400-\u9fff]/.test(localizedName));
   const displayName = !isImageOnly && usableLocalizedName && !looksLikeInternalKey(localizedName) ? localizedName : (sheetHero?.kr || displayLabel(item.label || item.displayName, imageNameFallback));
   const sheetTitle = sheetTitleInfoFor(titleInfo.ceoNodeKey || titleInfo.initialCeoKey || '', item.key);
   const koreaTitleOverride = koreaTitleOverrideFor(item, titleInfo);

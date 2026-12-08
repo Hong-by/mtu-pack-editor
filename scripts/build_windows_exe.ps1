@@ -37,8 +37,12 @@ if (Test-Path $appDir) {
     --add-data "tk_pack_builder\data\assembly_kit_title_effects.ko.json;tk_pack_builder\data" `
     --add-data "tk_pack_builder\data\assembly_kit_skill_effects.ko.json;tk_pack_builder\data" `
     --add-data "tk_pack_builder\data\verified_ceo_registry.json;tk_pack_builder\data" `
+    --add-data "tk_pack_builder\data\vanilla_starting_factions.json;tk_pack_builder\data" `
+    --add-data "tk_pack_builder\data\portrait_armour_layers;tk_pack_builder\data\portrait_armour_layers" `
     --add-data "tk_pack_builder\data\gathering_ko.loc.json;tk_pack_builder\data" `
     --add-data "tk_pack_builder\data\dedicated_armour_pools;tk_pack_builder\data\dedicated_armour_pools" `
+    --add-data "tk_pack_builder\data\isolated_luji;tk_pack_builder\data\isolated_luji" `
+    --add-data "tk_pack_builder\data\custom_trait_effects.json;tk_pack_builder\data" `
     "tk_pack_builder\launcher.py"
 
 if (-not (Test-Path $exePath)) {

@@ -15,6 +15,11 @@ function queueProfileBlocked(item) {
 }
 
 function renderSourceProfile() {
+  const cultureSelect = $('createNameCulture');
+  if (cultureSelect) {
+    const korea = Array.from(cultureSelect.options).find(item => item.value === 'korea');
+    if (korea) korea.disabled = state.sourceProfile === 'vanilla-mtu-v1';
+  }
   const pending = requestedSourceProfile() !== state.sourceProfile;
   const blocked = state.queue.filter(queueProfileBlocked).length;
   $('sourceProfileStatus').textContent = `적용 중: ${SOURCE_PROFILE_LABELS[state.sourceProfile]}${pending ? ' · 변경 사항은 적용 버튼을 눌러주세요.' : ''}${blocked ? ` · 이전 구성 작업 ${blocked}개 보류 (작업은 유지됩니다).` : ''}`;
